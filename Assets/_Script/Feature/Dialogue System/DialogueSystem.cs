@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using Unity.Android.Types;
 using UnityEngine;
 using UnityEngine.Pool;
 
@@ -49,6 +50,8 @@ public class DialogueSystem : MonoBehaviour
             _dialogueTexts[target] = text;
             bubble.Show(text);
         }
+        
+        // call sfx here
     }
     public void HideDialogue(Transform target)
     {
