@@ -14,7 +14,7 @@ namespace Gimersia.Gameplay
         [Inject] DialogueSystem _dialogueSystem;
         [Inject] OccupancyManager _occupancyManager;
         [Inject] LevelSystem _levelSystem;
-
+        [Inject] HoverPointer _pointer;
         readonly HashSet<Transform> _activeDialogueTargets = new();
 
         public void OnPickUp(Entity entity)
@@ -48,11 +48,13 @@ namespace Gimersia.Gameplay
 
             _occupancyManager.HideAllTileMarkers();
 
-            if (droppable == null ||
-                !droppable.TryGetComponent(out Occupiable destination))
+            if (droppable == null || !droppable.TryGetComponent(out Occupiable destination))
             {
+                _pointer.Hide();
                 return;
             }
+            
+            _pointer.MoveTo(destination.transform.position);
 
             var cell = destination.Grid.tilemap.WorldToCell(destination.transform.position);
             destination.Grid.ShowHintTilesFor(entity.occupant, (Vector2Int)cell);

@@ -7,15 +7,6 @@ namespace Gimersia.Gameplay.Screen
     {
         public TextMeshProUGUI text;
         public float distance = 30f;
-        public float duration = 1f;
-        public float delay = 0.1f;
-
-        private float _elapsed;
-
-        private void OnEnable()
-        {
-            _elapsed = 0f;
-        }
 
         private void OnDisable()
         {
@@ -27,16 +18,14 @@ namespace Gimersia.Gameplay.Screen
 
         private void LateUpdate()
         {
-            if (text == null || !text.isActiveAndEnabled || duration <= 0f)
+            if (text == null || !text.isActiveAndEnabled)
             {
                 return;
             }
 
-            _elapsed += Time.unscaledDeltaTime;
-
             text.ForceMeshUpdate();
             TMP_TextInfo textInfo = text.textInfo;
-            float speed = Mathf.PI / duration;
+            float speed = Mathf.PI / 1f;
 
             for (int i = 0; i < textInfo.characterCount; i++)
             {
@@ -46,7 +35,7 @@ namespace Gimersia.Gameplay.Screen
                     continue;
                 }
 
-                float offsetY = Mathf.Sin((_elapsed - i * delay) * speed) * distance;
+                float offsetY = Mathf.Sin((Time.unscaledTime - i * 0.1f) * speed) * distance;
                 Vector3 offset = new Vector3(0f, offsetY, 0f);
 
                 Vector3[] vertices = textInfo.meshInfo[charInfo.materialReferenceIndex].vertices;

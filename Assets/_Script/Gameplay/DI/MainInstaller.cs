@@ -19,6 +19,7 @@ namespace Gimersia.Gameplay.DI {
         [SerializeField] Camera _camera;
         [SerializeField] BlackbarManager _blackbar;
         [SerializeField] CustomCursorController _cursor;
+        [SerializeField] HoverPointer _pointer;
         public void InstallBindings(ContainerBuilder builder)
         {
             builder
@@ -29,6 +30,7 @@ namespace Gimersia.Gameplay.DI {
                 .RegisterValue(_camera)
                 .RegisterValue(_blackbar)
                 .RegisterValue(_cursor)
+                .RegisterValue(_pointer)
                 .RegisterType(typeof(LevelSystem), Lifetime.Singleton, Resolution.Eager)
                 .RegisterType(typeof(GameplayInteractionCoordinator), Lifetime.Singleton, Resolution.Eager)
                 .RegisterType(typeof(OccupancyManager), Lifetime.Singleton, Resolution.Eager)
