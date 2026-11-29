@@ -53,25 +53,25 @@ MonoBehaviour:
     Path: event:/BGM/Music_Gameplay
   dropOnGrass:
     Guid:
-      Data1: 0
-      Data2: 0
-      Data3: 0
-      Data4: 0
-    Path: 
+      Data1: 295129336
+      Data2: 1338357826
+      Data3: -266763087
+      Data4: 650010900
+    Path: event:/SFX/SFX_Drop_Grass
   dropOnWater:
     Guid:
-      Data1: 0
-      Data2: 0
-      Data3: 0
-      Data4: 0
-    Path: 
+      Data1: -35008802
+      Data2: 1225674864
+      Data3: -2079248219
+      Data4: -522473648
+    Path: event:/SFX/SFX_Drop_Water
   dropOnBus:
     Guid:
-      Data1: 0
-      Data2: 0
-      Data3: 0
-      Data4: 0
-    Path: 
+      Data1: -335446018
+      Data2: 1174360244
+      Data3: 1433644443
+      Data4: -1058903983
+    Path: event:/SFX/SFX_Drop_Bus
   pickup:
     Guid:
       Data1: 0
