@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Avoid Carnivore
   m_EditorClassIdentifier: Assembly-CSharp::Gimersia.Feature.Occupancy.Rule
   ErrorDialogue: Scary carnivore...
-  WantText: Avoid carnivore
+  WantText: Dont eat me...
   Subject: 1
   Scope: 2
   Extent: 1

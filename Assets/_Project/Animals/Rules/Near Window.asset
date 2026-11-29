@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Near Window
   m_EditorClassIdentifier: Assembly-CSharp::Gimersia.Feature.Occupancy.Rule
   ErrorDialogue: I want be near the windows..
-  WantText: Want to see the views
+  WantText: Lemme see the road!
   Subject: 2
   Scope: 0
   Extent: 1

@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Avoid Big
   m_EditorClassIdentifier: Assembly-CSharp::Gimersia.Feature.Occupancy.Rule
   ErrorDialogue: Scary...
-  WantText: Dont like big animals
+  WantText: Um.. scary...
   Subject: -1
   Scope: 1
   Extent: 1
