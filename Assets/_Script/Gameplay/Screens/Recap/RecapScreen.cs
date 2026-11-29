@@ -49,8 +49,11 @@ public class RecapScreen : Screens
     override public async UniTask Show(CancellationToken token, object data)
     {
         ResultSource = new();
+
+        CanvasGroup.alpha = 0f;
+        CanvasGroup.blocksRaycasts = false;
+        CanvasGroup.interactable = false;
         
-        base.Show(token, data).Forget();
         if (data is not RecapScreenData recapData)
         {
             Debug.LogError("Invalid data type for RecapScreen");
@@ -113,7 +116,9 @@ public class RecapScreen : Screens
             .WithEase(Ease.OutQuad)
             .BindToAnchoredPositionY(_rect)
             .ToUniTask(token);
-            
-        await base.Hide(token, data);
+
+        CanvasGroup.alpha = 0f;
+        CanvasGroup.blocksRaycasts = false;
+        CanvasGroup.interactable = false;
     }
 }

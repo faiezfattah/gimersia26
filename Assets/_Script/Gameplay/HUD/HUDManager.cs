@@ -21,6 +21,7 @@ namespace Gimersia.Gameplay
         public CanvasGroup CanvasGroup;
         public float FadeDuration = 0.5f;
         [Title("Info Card")]
+        public float AnimationRange = 110f;
         public RectTransform CardRect;
         public Image ProfileIcon;
         public TextMeshProUGUI ProfileName;
@@ -59,7 +60,7 @@ namespace Gimersia.Gameplay
             await LMotion
                 .Create(0, 1f, FadeDuration)
                 .BindToAlpha(CanvasGroup);
-                
+
             CanvasGroup.interactable = true;
             CanvasGroup.blocksRaycasts = true;
         }
@@ -67,7 +68,7 @@ namespace Gimersia.Gameplay
         {
             CanvasGroup.interactable = false;
             CanvasGroup.blocksRaycasts = false;
-            
+
             await LMotion
                 .Create(1f, 0, FadeDuration)
                 .BindToAlpha(CanvasGroup);
@@ -120,7 +121,7 @@ namespace Gimersia.Gameplay
             {
                 if (!entity.occupant.Traits.HasFlag(trait.Key))
                     continue;
-                    
+
                 var icon = Instantiate(TraitIconPrefab, TraitsContainer.transform);
                 icon.sprite = trait.Value;
                 _traitIcons.Add(icon);
@@ -130,7 +131,7 @@ namespace Gimersia.Gameplay
                 _cardMotionHandle.Cancel();
 
             _cardMotionHandle = LMotion
-                .Create(CardRect.anchoredPosition.y, 100f, 0.3f)
+                .Create(CardRect.anchoredPosition.y, AnimationRange, 0.3f)
                 .WithEase(Ease.OutBack)
                 .BindToAnchoredPosition3DY(CardRect);
         }
@@ -157,9 +158,10 @@ namespace Gimersia.Gameplay
                 _cardMotionHandle.Cancel();
 
             _cardMotionHandle = LMotion
-                .Create(CardRect.anchoredPosition.y, -100f, 0.3f)
+                .Create(CardRect.anchoredPosition.y, -AnimationRange, 0.3f)
                 .WithEase(Ease.OutCubic)
-                .BindToAnchoredPosition3DY(CardRect);
+                .BindToAnchoredPosition3DY(CardRect)
+                .AddTo(this);
 
             ProfileIcon.sprite = null;
             ProfileIcon.color = new Color(1, 1, 1, 0);
