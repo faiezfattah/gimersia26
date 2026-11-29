@@ -30,11 +30,11 @@ MonoBehaviour:
     AddedRules:
     - {fileID: 11400000, guid: 9f76d46ea7f5ada4fabc3208e18821a6, type: 2}
   DialogueCommands:
-  - Beautiful day, isn't it?
-  - The forest is so peaceful.
+  - 'What a beautiful day! like a cuppa coffe? '
+  - 'Well, in this peaceful forest? couldnt say no! '
   - /switch
-  - Is this the bus?
-  - I'm a little nervous...
+  - 'Eh.. is this the bus? '
+  - 'yeah.. im a bit nervous.. '
   - /switch
-  - Let's all get on together!
+  - Dont worry, lets all get on together!
   TargetAnimalCount: 3

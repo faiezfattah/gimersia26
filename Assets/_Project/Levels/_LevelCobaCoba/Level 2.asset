@@ -39,11 +39,11 @@ MonoBehaviour:
     AddedRules:
     - {fileID: 11400000, guid: b26b105ffa9e4504784405d5521d0785, type: 2}
   DialogueCommands:
-  - Did you hear that sound?
-  - Some trees are gone...
+  - 'Hey.. did u hear that sound? '
+  - 'Yeah, its like.. some trees are.. gone '
   - /switch
-  - It's getting quieter here.
-  - We should hurry.
+  - 'It''s getting dangerous here.. '
+  - 'Dont waste time, hurry! '
   - /switch
-  - Stay close, everyone.
+  - Stay strong, and close everyone!
   TargetAnimalCount: 5
