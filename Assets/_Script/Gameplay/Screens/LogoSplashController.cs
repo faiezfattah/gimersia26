@@ -5,110 +5,109 @@ using LitMotion;
 using LitMotion.Extensions;
 using UnityEngine;
 using UnityEngine.SceneManagement;
+using UnityEngine.UI;
 
 namespace Gimersia.Gameplay.Screen
 {
     public class LogoSplashController : MonoBehaviour
     {
-        [SerializeField] private GameObject[] logos;
-        [SerializeField] private float fadeDuration = 0.2f;
+        [SerializeField] private Image logoImage;
+        [SerializeField] private Sprite[] logoSprites;
+        [SerializeField] private float fadeDuration = 0.8f;
         [SerializeField] private float longDuration = 1.1f;
         [SerializeField] private float shortDuration = 0.25f;
         [SerializeField, Range(0.5f, 1f)] private float finalLogoScale = 0.6f;
         [SerializeField] private string nextSceneName = "MainMenu";
 
-        private CanvasGroup[] _canvasGroups;
-        private Vector3[] _baseLogoScales;
+        private const float IntroScaleMultiplier = 1.15f;
+
+        private Vector3 _baseLogoScale;
 
         private void Start()
         {
-            if (logos == null || logos.Length < 3)
+            if (logoImage == null)
             {
-                Debug.LogError("LogoSplashController requires at least 3 logo GameObjects.", this);
+                Debug.LogError("LogoSplashController requires an Image component.", this);
                 enabled = false;
                 return;
             }
 
-            _canvasGroups = new CanvasGroup[logos.Length];
-            _baseLogoScales = new Vector3[logos.Length];
-
-            for (int i = 0; i < logos.Length; i++)
+            if (logoSprites == null || logoSprites.Length < 3)
             {
-                if (logos[i] == null)
-                {
-                    Debug.LogError("LogoSplashController has an unassigned logo GameObject.", this);
-                    enabled = false;
-                    return;
-                }
-
-                _baseLogoScales[i] = logos[i].transform.localScale;
-                _canvasGroups[i] = logos[i].GetComponent<CanvasGroup>();
-                if (_canvasGroups[i] == null)
-                {
-                    Debug.LogError($"Logo '{logos[i].name}' needs a CanvasGroup component.", logos[i]);
-                    enabled = false;
-                    return;
-                }
-
-                _canvasGroups[i].alpha = 0f;
-                _canvasGroups[i].interactable = false;
-                _canvasGroups[i].blocksRaycasts = false;
+                Debug.LogError("LogoSplashController requires at least 3 logo Sprites.", this);
+                enabled = false;
+                return;
             }
 
+            for (int i = 0; i < logoSprites.Length; i++)
+            {
+                if (logoSprites[i] == null)
+                {
+                    Debug.LogError($"Logo Sprite at index {i} is not assigned.", this);
+                    enabled = false;
+                    return;
+                }
+            }
+
+            _baseLogoScale = logoImage.transform.localScale;
+            SetImageAlpha(0f);
             PlaySequence(this.GetCancellationTokenOnDestroy()).Forget();
         }
 
         private async UniTask PlaySequence(CancellationToken cancellationToken)
         {
-            (int index, float duration)[] sequence =
-            {
-                (0, longDuration * 2f),
-                (1, shortDuration),
-                (0, shortDuration),
-                (2, shortDuration),
-                (0, shortDuration),
-                (1, shortDuration),
-                (0, shortDuration),
-                (2, shortDuration),
-                (0, longDuration),
-            };
+            await RevealFirstLogo(cancellationToken);
 
-            float totalDuration = Mathf.Max(0f, fadeDuration);
-            for (int i = 0; i < sequence.Length; i++)
-            {
-                totalDuration += Mathf.Max(0f, sequence[i].duration);
-            }
+            int[] fastSequence = { 0, 1, 2, 0, 1, 2 };
+            float totalDuration = Mathf.Max(0f, longDuration) * 2f
+                + Mathf.Max(0f, shortDuration) * fastSequence.Length;
 
             UniTask shrinking = ShrinkLogos(totalDuration, cancellationToken);
 
-            for (int i = 0; i < sequence.Length; i++)
+            ShowLogo(1);
+            await Wait(longDuration, cancellationToken);
+
+            ShowLogo(2);
+            await Wait(longDuration, cancellationToken);
+
+            for (int i = 0; i < fastSequence.Length; i++)
             {
-                await ShowLogo(sequence[i].index, i == 0, cancellationToken);
-                await Wait(sequence[i].duration, cancellationToken);
+                ShowLogo(fastSequence[i]);
+                await Wait(shortDuration, cancellationToken);
             }
 
             await shrinking;
             SceneManager.LoadScene(nextSceneName);
         }
 
-        private async UniTask ShowLogo(int index, bool fadeIn, CancellationToken cancellationToken)
+        private async UniTask RevealFirstLogo(CancellationToken cancellationToken)
         {
-            for (int i = 0; i < logos.Length; i++)
-            {
-                _canvasGroups[i].alpha = 0f;
-            }
+            logoImage.sprite = logoSprites[0];
+            SetImageAlpha(0f);
+            SetLogoScale(IntroScaleMultiplier);
 
-            CanvasGroup canvasGroup = _canvasGroups[index];
-            if (fadeIn && fadeDuration > 0f)
+            if (fadeDuration > 0f)
             {
                 await LMotion.Create(0f, 1f, fadeDuration)
-                    .WithEase(Ease.OutQuad)
+                    .WithEase(Ease.InOutSine)
                     .WithScheduler(MotionScheduler.UpdateRealtime)
-                    .BindToAlpha(canvasGroup)
+                    .Bind(SetRevealProgress)
                     .ToUniTask(cancellationToken);
             }
 
-            canvasGroup.alpha = 1f;
+            SetRevealProgress(1f);
+        }
+
+        private void ShowLogo(int index)
+        {
+            logoImage.sprite = logoSprites[index];
+            SetImageAlpha(1f);
+        }
+
+        private void SetRevealProgress(float progress)
+        {
+            SetImageAlpha(progress);
+            SetLogoScale(Mathf.Lerp(IntroScaleMultiplier, 1f, progress));
         }
 
         private async UniTask ShrinkLogos(float duration, CancellationToken cancellationToken)
@@ -120,7 +119,7 @@ namespace Gimersia.Gameplay.Screen
             }
 
             await LMotion.Create(1f, finalLogoScale, duration)
-                .WithEase(Ease.Linear)
+                .WithEase(Ease.InOutSine)
                 .WithScheduler(MotionScheduler.UpdateRealtime)
                 .Bind(SetLogoScale)
                 .ToUniTask(cancellationToken);
@@ -128,10 +127,14 @@ namespace Gimersia.Gameplay.Screen
 
         private void SetLogoScale(float multiplier)
         {
-            for (int i = 0; i < logos.Length; i++)
-            {
-                logos[i].transform.localScale = _baseLogoScales[i] * multiplier;
-            }
+            logoImage.transform.localScale = _baseLogoScale * multiplier;
+        }
+
+        private void SetImageAlpha(float alpha)
+        {
+            Color color = logoImage.color;
+            color.a = alpha;
+            logoImage.color = color;
         }
 
         private static UniTask Wait(float duration, CancellationToken cancellationToken)
