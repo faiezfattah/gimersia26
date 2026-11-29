@@ -15,6 +15,8 @@ public class SpriteAnimation : MonoBehaviour
     {
         if (PlayOnAwake) Play();
         else enabled = false;
+
+        _currentSpriteIndex = Random.Range(0, Sprites.Length);
     }
 
     void Update()
