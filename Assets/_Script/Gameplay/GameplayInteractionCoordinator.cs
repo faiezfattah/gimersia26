@@ -16,12 +16,14 @@ namespace Gimersia.Gameplay
         [Inject] LevelSystem _levelSystem;
         [Inject] HoverPointer _pointer;
         readonly HashSet<Transform> _activeDialogueTargets = new();
+        readonly HashSet<Occupant> _interactedOccupants = new();
 
         public void OnPickUp(Entity entity)
         {
             _occupancyManager.PickUpOccupant(entity.occupant);
             _occupancyManager.ShowDroppableTiles();
-            UpdateViolationVisuals();
+            _dialogueSystem.HideDialogue(entity.transform);
+            _activeDialogueTargets.Remove(entity.transform);
         }
 
         public void CancelPickUp(Entity entity)
@@ -135,11 +137,21 @@ namespace Gimersia.Gameplay
             if (entity == null)
                 return false;
 
-            return _occupancyManager.TryMoveOccupant(entity.occupant, destination, out swappedOccupant, out swappedDestination);
+            if (!_occupancyManager.TryMoveOccupant(entity.occupant, destination, out swappedOccupant, out swappedDestination))
+                return false;
+
+            _interactedOccupants.Add(entity.occupant);
+            if (swappedOccupant != null)
+                _interactedOccupants.Add(swappedOccupant);
+
+            return true;
         }
 
         void UpdateViolationVisuals()
         {
+            _interactedOccupants.RemoveWhere(o => o == null);
+            _activeDialogueTargets.RemoveWhere(t => t == null);
+
             if (_levelSystem.Judge())
             {
                 _dialogueSystem.HideAllDialogues();
@@ -152,7 +164,10 @@ namespace Gimersia.Gameplay
             using (HashSetPool<Transform>.Get(out var nextTargets))
             {
                 foreach (var violation in violations)
-                    nextTargets.Add(violation.Occupant.transform);
+                {
+                    if (ShouldShowViolationDialogue(violation))
+                        nextTargets.Add(violation.Occupant.transform);
+                }
 
                 foreach (var activeTarget in _activeDialogueTargets)
                 {
@@ -166,9 +181,20 @@ namespace Gimersia.Gameplay
             }
 
             foreach (var violation in violations)
-                _dialogueSystem.ShowDialogue(violation.Occupant.transform, violation.Rule.ErrorDialogue);
+            {
+                if (ShouldShowViolationDialogue(violation))
+                    _dialogueSystem.ShowDialogue(violation.Occupant.transform, violation.Rule.ErrorDialogue);
+            }
 
             if (violations.Count > 0) _hud.SetButtonUnavailable();
+        }
+
+        bool ShouldShowViolationDialogue(Violation violation)
+        {
+            return violation.Occupant != null
+                && _interactedOccupants.Contains(violation.Occupant)
+                && violation.Occupant.Grid != null
+                && violation.Occupant.Grid.gridType == GridType.Stage;
         }
     }
 }
