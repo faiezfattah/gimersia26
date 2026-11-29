@@ -8,12 +8,13 @@ using Oneiric.Core.EventBus;
 using Reflex.Attributes;
 using TMPro;
 using UnityEngine;
-using UnityEngine.Pool;
 using UnityEngine.UI;
+using Alchemy.Serialization;
 
 namespace Gimersia.Gameplay
 {
-    public class HUDManager : MonoBehaviour
+    [AlchemySerialize]
+    public partial class HUDManager : MonoBehaviour
     {
         [Inject] LevelSystem _levelSystem;
         [Inject] OccupancyManager _occupancy;
@@ -22,18 +23,21 @@ namespace Gimersia.Gameplay
         public RectTransform CardRect;
         public Image ProfileIcon;
         public TextMeshProUGUI ProfileName;
-        public TextMeshProUGUI Traits;
         public RectTransform RulesContainer;
         public RuleItem RulesItemPrefab;
+        public RectTransform TraitsContainer;
+        public Image TraitIconPrefab;
         [Title("Others")]
         public SubmitButtonAnimation SubmitButton;
         public ProgressBar ProgressBar;
         LevelData _currentData;
         IDisposable[] _bag;
         MotionHandle _cardMotionHandle;
+        [AlchemySerializeField, NonSerialized] public Dictionary<EntityTraitFlags, Sprite> TraitIcons = new ();
 
         List<RuleItem> _ruleTexts = new ();
-        List<Rule> _currentRules = new ();
+        List<Rule> _currentRules = new();
+        List<Image> _traitIcons = new();
         void Start()
         {
             _levelSystem.StartLevel();
@@ -96,7 +100,7 @@ namespace Gimersia.Gameplay
 
             ProfileIcon.sprite = entity.Icon;
             ProfileIcon.color = new Color(1, 1, 1, 1);
-            Traits.text = string.Join("\n", entity.occupant.Traits.ToString().Split(','));
+            // TraitsContainer.text = string.Join("\n", entity.occupant.Traits.ToString().Split(','));
             ProfileName.text = entity.name;
 
             foreach (var rule in entity.occupant.Rules)
@@ -106,6 +110,16 @@ namespace Gimersia.Gameplay
                 _currentRules.Add(rule);
                 text.SetText(rule.WantText);
                 text.SetNormal();
+            }
+
+            foreach (var trait in TraitIcons)
+            {
+                if (!entity.occupant.Traits.HasFlag(trait.Key))
+                    continue;
+                    
+                var icon = Instantiate(TraitIconPrefab, TraitsContainer.transform);
+                icon.sprite = trait.Value;
+                _traitIcons.Add(icon);
             }
 
             if (_cardMotionHandle.IsActive())
@@ -145,15 +159,21 @@ namespace Gimersia.Gameplay
 
             ProfileIcon.sprite = null;
             ProfileIcon.color = new Color(1, 1, 1, 0);
-            Traits.text = "";
+            // TraitsContainer.text = "";
 
             foreach (var text in _ruleTexts)
             {
                 Destroy(text.gameObject);
             }
 
+            foreach (var icon in _traitIcons)
+            {
+                Destroy(icon.gameObject);
+            }
+
             _ruleTexts.Clear();
             _currentRules.Clear();
+            _traitIcons.Clear();
         }
         public void UpdateLevel(LevelData data)
         {
