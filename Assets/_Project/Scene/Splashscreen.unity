@@ -168,9 +168,9 @@ MonoBehaviour:
   - {fileID: 21300000, guid: ddda06d1ba5a0464bb0689c646d5d8dc, type: 3}
   - {fileID: 21300000, guid: 2d0d08dbdf9e3e04ebec458491571f01, type: 3}
   - {fileID: 21300000, guid: 768aaec3519c17c489d4a7d13759c38f, type: 3}
-  fadeDuration: 5
-  longDuration: 2
-  shortDuration: 0.4
+  fadeDuration: 0.2
+  longDuration: 1.2
+  shortDuration: 0.2
   finalLogoScale: 0.8
   nextSceneName: Main
 --- !u!1 &294674457
