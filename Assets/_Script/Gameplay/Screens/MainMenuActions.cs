@@ -1,7 +1,9 @@
+using System.Threading;
 using Alchemy.Inspector;
 using Cysharp.Threading.Tasks;
 using Gimersia.Feature.Screens;
 using Gimersia.Gameplay.Screen;
+using UnityEngine;
 using UnityEngine.SceneManagement;
 
 public class MainMenuScreen : Screens
@@ -11,24 +13,28 @@ public class MainMenuScreen : Screens
     public TitleLettersPopIn Title;
     public ButtonFeedback[] ButtonFeedback;
     public int ButtonDelay = 300;
+    public static UniTaskCompletionSource PlayButton = new();
     
-    void Start()
+    public override async UniTask Show(CancellationToken token, object data)
     {
+        base.Show(token, data).Forget();
         PlayAnimation().Forget();
+        PlayButton = new();
     }
+
     [Button]
-    async UniTaskVoid PlayAnimation()
+    async UniTask PlayAnimation()
     {
-        
+
         foreach (var feedback in ButtonFeedback)
         {
             feedback.Hide(0).Forget();
         }
-        
+
         await Title.Play();
 
         await UniTask.Delay(ButtonDelay);
-        
+
         foreach (var feedback in ButtonFeedback)
         {
             feedback.Show().Forget();
@@ -38,17 +44,13 @@ public class MainMenuScreen : Screens
 
     public void Play()
     {
-        if (SceneSwitcher != null)
-        {
-            SceneSwitcher.LoadSceneByName(GameSceneName);
-            return;
-        }
-
-        SceneManager.LoadScene(GameSceneName);
+        PlayButton.TrySetResult();
+        Debug.Log("Play button");
     }
 
     public void Exit()
     {
+        PlayButton.TrySetCanceled();
 #if UNITY_EDITOR
         UnityEditor.EditorApplication.isPlaying = false;
 #else

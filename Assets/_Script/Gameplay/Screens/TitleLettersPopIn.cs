@@ -12,23 +12,21 @@ namespace Gimersia.Gameplay.Screen
         [SerializeField] private float duration = 0.35f;
         [SerializeField] private float letterDelay = 0.08f;
         [SerializeField] private Ease ease = Ease.OutBack;
-
+        public float letterScale = 0.23f;
         private readonly List<MotionHandle> _handles = new();
-        private Transform[] _letters;
-        private Vector3[] _targetScales;
+        public Transform[] letters;
 
-        private void Awake()
-        {
-            int count = transform.childCount;
-            _letters = new Transform[count];
-            _targetScales = new Vector3[count];
-
-            for (int i = 0; i < count; i++)
-            {
-                _letters[i] = transform.GetChild(i);
-                _targetScales[i] = _letters[i].localScale;
-            }
-        }
+//         private void Awake()
+//         {
+//             int count = transform.childCount;
+//             _targetScales = new Vector3[count];
+// 
+//             for (int i = 0; i < count; i++)
+//             {
+//                 letters[i] = transform.GetChild(i);
+//                 _targetScales[i] = letters[i].localScale;
+//             }
+//         }
         private void OnDisable()
         {
             CancelAnimations();
@@ -38,12 +36,12 @@ namespace Gimersia.Gameplay.Screen
         {
             CancelAnimations();
             MotionHandle handle = MotionHandle.None;
-            for (int i = 0; i < _letters.Length; i++)
+            for (int i = 0; i < letters.Length; i++)
             {
-                Transform letter = _letters[i];
+                Transform letter = letters[i];
                 letter.localScale = Vector3.zero;
 
-                handle = LMotion.Create(Vector3.zero, _targetScales[i], duration)
+                handle = LMotion.Create(Vector3.zero, Vector3.one * letterScale, duration)
                     .WithDelay(i * letterDelay)
                     .WithEase(ease)
                     .BindToLocalScale(letter);

@@ -40,7 +40,6 @@ namespace Gimersia.Gameplay
         List<Image> _traitIcons = new();
         void Start()
         {
-            _levelSystem.StartLevel();
             HideCard();
             SubmitButton.OnClick.AddListener(OnSubmit);
 

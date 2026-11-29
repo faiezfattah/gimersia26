@@ -1,5 +1,6 @@
 using Cysharp.Threading.Tasks;
 using Gimersia.Core;
+using Gimersia.Feature.Blackbar;
 using Gimersia.Feature.Occupancy;
 using Gimersia.Feature.Screens;
 using Reflex.Attributes;
@@ -27,12 +28,33 @@ namespace Gimersia.Gameplay
         OccupancyGrid _overworld;
         EntitySpawner _spawner = new();
 
+        public async UniTaskVoid FirstExperience()
+        {
+            _input.Main.MouseInput.Disable();
+            Debug.Log("first experience triggered");
+            var data = _levelDatas[_currentLevelIndex];
+
+            _hud.UpdateLevel(data);
+            _hud.Hide();
+
+            LoadOverworld(data);
+
+            _screens.ShowScreen("MainMenu").Forget();
+
+            var hasError = await MainMenuScreen.PlayButton.Task.SuppressCancellationThrow();
+            if (hasError) return;
+
+            await _screens.HideCurrent();
+            await BeginLevel(data, playIntroCutscene: false);
+        }
+
         public void Submit()
         {
             if (!Judge()) return;
 
-            NextLevel().Forget(); ;
+            NextLevel().Forget();
         }
+        
         public bool Judge()
         {
             var hasViolation = _judge.HasViolations();
@@ -47,62 +69,81 @@ namespace Gimersia.Gameplay
             }
             return !hasViolation;
         }
-        public async UniTask StartLevel()
+        
+        async UniTask StartLevel()
         {
             _input.Main.MouseInput.Disable();
             var data = _levelDatas[_currentLevelIndex];
+
             _hud.Hide();
             _hud.UpdateLevel(data);
 
+            LoadOverworld(data);
+
+            await _screens.HideCurrent();
+            await BeginLevel(data, playIntroCutscene: true);
+        }
+
+        void LoadOverworld(LevelData data)
+        {
             _overworld = Instantiate(data.OverworldPrefab);
             GameObjectInjector.InjectRecursive(_overworld.gameObject, _diContainer);
             _overworld.transform.position = Vector3.zero;
-
+        }
+        
+        void LoadBus(LevelData data)
+        {
             _currentBus = Instantiate(data.BusPrefab);
             _currentBus.transform.position = new Vector3(_currentBus.transform.position.x, 0, _currentBus.transform.position.z);
             GameObjectInjector.InjectRecursive(_currentBus.gameObject, _diContainer);
+        }
+
+        async UniTask BeginLevel(LevelData data, bool playIntroCutscene)
+        {
+            LoadBus(data);
 
             _spawner.Spawn(_overworld, data);
 
-            await _cutscene.PlayIntro(_currentBus, data.DialogueCommands);
-            await _cutscene.RunDialogueCommand(data.DialogueCommands);
+            if (playIntroCutscene)
+            {
+                await _cutscene.PlayIntro(_currentBus, data.DialogueCommands);
+                await _cutscene.RunDialogueCommand(data.DialogueCommands);
+                _cutscene.EndIntro();
+            }
+            else
+            {
+                await _currentBus.AnimateIn();
+                await _cutscene.RunDialogueCommand(data.DialogueCommands);
+            }
 
-            _cutscene.EndIntro();
             _hud.Show();
             _input.Main.MouseInput.Enable();
         }
 
-        public async UniTaskVoid NextLevel()
+        async UniTaskVoid NextLevel()
         {
-            // grade
-
             await _currentBus.AnimateOut();
 
-            // recap
             var data = _levelDatas[_currentLevelIndex];
             var occupantCount = _judge.GetOccupantCount(GridType.Stage);
             var target = data.TargetAnimalCount;
             var rating = (float)occupantCount / target;
 
-            _screens.ShowScreen("Recap", new RecapScreen.RecapScreenData
+            await _screens.ShowScreen("Recap", new RecapScreen.RecapScreenData
             {
                 Score = occupantCount,
                 Target = target,
                 Rating = rating,
                 BusIcon = data.BusIcon,
-            }).Forget();
+            });
 
             // cleanup
-            await UniTask.Delay(500);
             Destroy(_currentBus.gameObject);
             Destroy(_overworld.gameObject);
-            
+
             var result = await RecapScreen.ResultSource.Task;
 
-
             if (result == RecapScreen.RecapResult.Continue) _currentLevelIndex++; // only add when we continue
-
-            await _screens.HideCurrent();
 
             if (_currentLevelIndex < _levelDatas.Length)
             {
@@ -110,6 +151,7 @@ namespace Gimersia.Gameplay
                 return;
             }
             
+            await _screens.HideCurrent();
             await _screens.ShowScreen("Win");
         }
     }

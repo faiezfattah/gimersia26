@@ -1,13 +1,15 @@
+using Cysharp.Threading.Tasks;
 using Gimersia.Feature.Screens;
+using Reflex.Attributes;
 using UnityEngine.SceneManagement;
 
 namespace Gimersia.Gameplay.Screen
 {
     public class PauseScreen : Screens
     {
-        public string mainMenuSceneName = "Splashscreen";
+        [Inject] ScreenManager _screens;
         public void MainMenu() {
-            SceneManager.LoadScene(mainMenuSceneName);
+            _screens.ShowScreen("MainMenu").Forget();
         }
     }
 }

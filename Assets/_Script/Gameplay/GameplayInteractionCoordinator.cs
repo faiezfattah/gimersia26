@@ -66,18 +66,10 @@ namespace Gimersia.Gameplay
             {
                 bool hasViolations = _occupancyManager.TryGetSimulatedViolations(entity.occupant, destination, violations);
 
-                // if (destination.Grid.gridType == GridType.Stage)
-                // {
                 foreach (var violation in violations)
                     violatedRules.Add(violation.Rule);
 
                 _hud.UpdateWants(violatedRules);
-                // }
-                // else
-                // {
-                //     _hud.UpdateWants(null);
-                // }
-
                 if (!hasViolations)
                     return;
 

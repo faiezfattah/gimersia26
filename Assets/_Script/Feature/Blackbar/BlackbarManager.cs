@@ -12,6 +12,9 @@ namespace Gimersia.Feature.Blackbar
         public Image Bottom;
         const float _defaultDuration = 1;
         bool _shown = true;
+        void Awake() {
+            Hide(0);
+        }
         [Button]
         public void Show(float duration = _defaultDuration)
         {

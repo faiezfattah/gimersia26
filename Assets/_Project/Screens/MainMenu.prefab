@@ -1719,7 +1719,7 @@ GameObject:
   - component: {fileID: 8650341311025192928}
   - component: {fileID: 3053092404653925604}
   m_Layer: 5
-  m_Name: Main Menu
+  m_Name: MainMenu
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

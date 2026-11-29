@@ -1,11 +1,17 @@
+using Cysharp.Threading.Tasks;
 using Gimersia.Feature.Screens;
-using UnityEngine;
+using Reflex.Attributes;
 using UnityEngine.SceneManagement;
 
 public class WinScreen : Screens
 {
+    [Inject] ScreenManager _screens;
     public void RestartGame()
     {
         SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
+    }
+    public void ExitGame()
+    {
+        _screens.ShowScreen("MainMenu").Forget();
     }
 }

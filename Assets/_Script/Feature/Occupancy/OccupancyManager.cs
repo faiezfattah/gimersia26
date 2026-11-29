@@ -52,7 +52,7 @@ public class OccupancyManager
     public void AddGrid(OccupancyGrid grid)
     {
         if (!_grids.Contains(grid)) _grids.Add(grid);
-        else Debug.LogError($"Grid {grid.name} is already registered in JudgingSystem.");
+        else Debug.LogError($"Grid {grid.name} is already registered in JudgingSystem. {string.Join(", ", _grids)}");
     }
     public void RemoveGrid(OccupancyGrid grid)
     {

@@ -8,6 +8,14 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 857016591863343828, guid: ccd6bbf2ac59d42408c8b5240a72d774, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: 940805943396962428, guid: 99c0afa821fc96a40a361941e343b271, type: 3}
+    - target: {fileID: 969669937652694459, guid: ccd6bbf2ac59d42408c8b5240a72d774, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: 7510423066069314327, guid: 9d5de46ecebc4b840b109ffc4dd348be, type: 3}
     - target: {fileID: 3449438273433816152, guid: ccd6bbf2ac59d42408c8b5240a72d774, type: 3}
       propertyPath: m_Name
       value: Button Variant
