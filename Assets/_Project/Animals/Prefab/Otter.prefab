@@ -208,7 +208,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Gimersia.Gameplay.EntityEmotionController
   NormalSprite: {fileID: -4755150470777157923, guid: cf35bcdde1dee314b881d11df84a5140, type: 3}
-  PickupSprite: {fileID: 0}
+  PickupSprite: {fileID: 21300000, guid: 4b1605cb124427b41b84b3a5bb579e43, type: 3}
   SatisfiedSprite: {fileID: 0}
   DissatisfiedSprite: {fileID: 0}
   EmotionDuration: 1.5
