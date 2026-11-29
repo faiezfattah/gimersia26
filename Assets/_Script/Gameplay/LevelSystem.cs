@@ -50,7 +50,16 @@ namespace Gimersia.Gameplay
 
         public void Submit()
         {
-            if (!Judge()) return;
+            var audioSystem = FMODAudioSystem.Instance;
+            var succeeded = Judge();
+            if (audioSystem == null)
+                Debug.LogError($"{nameof(LevelSystem)} requires an active {nameof(FMODAudioSystem)}.");
+            else if (succeeded)
+                audioSystem.PlaySubmitSuccess();
+            else
+                audioSystem.PlaySubmitFail();
+
+            if (!succeeded) return;
 
             NextLevel().Forget();
         }

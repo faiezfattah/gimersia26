@@ -31,7 +31,6 @@ public class RecapScreen : Screens
     void Awake()
     {
         _rect = (RectTransform)transform;
-        _rect.anchoredPosition = new Vector2(_rect.anchoredPosition.x, -Screen.height/2);
     }
     public enum RecapResult
     {
@@ -51,8 +50,8 @@ public class RecapScreen : Screens
         ResultSource = new();
 
         CanvasGroup.alpha = 1f;
-        CanvasGroup.blocksRaycasts = false;
-        CanvasGroup.interactable = false;
+        CanvasGroup.blocksRaycasts = true;
+        CanvasGroup.interactable = true;
         
         if (data is not RecapScreenData recapData)
         {
@@ -85,7 +84,8 @@ public class RecapScreen : Screens
             _ => Flavor101,
         };
         
-        await LMotion.Create(0, FlavorText.text.Length, ScoreAnimDuration)
+        await LMotion
+            .Create(0, FlavorText.text.Length, ScoreAnimDuration)
             .BindToMaxVisibleCharacters(FlavorText)
             .ToUniTask(token);
 
@@ -111,6 +111,11 @@ public class RecapScreen : Screens
     override public async UniTask Hide(CancellationToken token, object data)
     {
         ResultSource = null;
+        
+        ScoreText.text = "";
+        TargetText.text = "";
+        FlavorText.text = "";
+        
         await LMotion
             .Create(0f, Screen.height, AnimationDuration)
             .WithEase(Ease.OutQuad)

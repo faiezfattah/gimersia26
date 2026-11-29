@@ -1,3 +1,4 @@
+using Gimersia.Core;
 using LitMotion;
 using LitMotion.Extensions;
 using UnityEngine;
@@ -117,7 +118,15 @@ namespace Gimersia.Gameplay
 
         public void OnPointerClick(PointerEventData eventData)
         {
-            if (!_isAvailable) return;
+            if (!_isAvailable)
+            {
+                var audioSystem = FMODAudioSystem.Instance;
+                if (audioSystem == null)
+                    Debug.LogError($"{nameof(SubmitButtonAnimation)} requires an active {nameof(FMODAudioSystem)}.", this);
+                else
+                    audioSystem.PlaySubmitFail();
+                return;
+            }
 
             CancelScaleMotion();
             _isClickAnimating = true;
