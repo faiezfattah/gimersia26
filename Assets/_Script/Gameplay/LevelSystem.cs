@@ -53,7 +53,7 @@ namespace Gimersia.Gameplay
             var data = _levelDatas[_currentLevelIndex];
             _hud.Hide();
             _hud.UpdateLevel(data);
-            
+
             _overworld = Instantiate(data.OverworldPrefab);
             GameObjectInjector.InjectRecursive(_overworld.gameObject, _diContainer);
             _overworld.transform.position = Vector3.zero;
@@ -74,11 +74,31 @@ namespace Gimersia.Gameplay
 
         public async UniTaskVoid NextLevel()
         {
+            // grade
+
             await _currentBus.AnimateOut();
+
+            // recap
+            var occupantCount = _judge.GetOccupantCount(GridType.Stage);
+            var target = _levelDatas[_currentLevelIndex].TargetAnimalCount;
+            var rating = (float)occupantCount / target;
+            _screens.ShowScreen("Recap", new RecapScreen.RecapScreenData
+            {
+                Score = occupantCount,
+                Target = target,
+                Rating = rating,
+            });
+            var result = await RecapScreen.ResultSource.Task;
+
+            // cleanup
             Destroy(_currentBus.gameObject);
             Destroy(_overworld.gameObject);
+
+
+            if (result == RecapScreen.RecapResult.Continue) _currentLevelIndex++; // only add when we continue
+
+            _screens.HideCurrent();
             
-            _currentLevelIndex++;
             if (_currentLevelIndex < _levelDatas.Length)
             {
                 StartLevel();

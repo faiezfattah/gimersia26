@@ -13,7 +13,7 @@ namespace Gimersia.Feature.Screens
         [Required] public CanvasGroup CanvasGroup;
         [Inject] protected ScreenManager _screenManager;
 
-        public virtual async UniTask Show(CancellationToken token)
+        public virtual async UniTask Show(CancellationToken token, object data)
         {
             gameObject.SetActive(true);
             CanvasGroup.blocksRaycasts = true;
@@ -24,7 +24,7 @@ namespace Gimersia.Feature.Screens
             CanvasGroup.interactable = true;
         }
 
-        public virtual async UniTask Hide(CancellationToken token)
+        public virtual async UniTask Hide(CancellationToken token, object data)
         {
             CanvasGroup.interactable = false;
             await LMotion

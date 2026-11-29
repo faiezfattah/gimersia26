@@ -20,6 +20,7 @@ namespace Gimersia.Feature.Occupancy
 
         public Tilemap tilemap;
         public GridType gridType;
+        public int OccupantCount => _occupants.Count;
 
         [ShowInInspector] Dictionary<Vector2Int, Occupiable> _occupancyGrid = new();
         [ShowInInspector] Dictionary<Vector2Int, Occupant> _occupants = new();

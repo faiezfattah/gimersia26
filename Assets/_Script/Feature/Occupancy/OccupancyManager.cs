@@ -13,7 +13,16 @@ public class OccupancyManager
     Occupant _pickedOccupant;
     OccupancyGrid _pickedSourceGrid;
     Vector2Int? _pickedSourcePosition;
-
+    
+    public int GetOccupantCount(GridType gridType)
+    {
+        var count = 0;
+        foreach (var grid in _grids)
+        {
+            if (grid.gridType == gridType) count += grid.OccupantCount;
+        }
+        return count;
+    }
     public OccupancyGrid GetOverworldGrid()
     {
         foreach (var grid in _grids)

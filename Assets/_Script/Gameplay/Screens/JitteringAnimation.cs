@@ -1,6 +1,4 @@
-using System;
 using Alchemy.Inspector;
-using Cysharp.Threading.Tasks;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -10,29 +8,59 @@ public class JitteringAnimation : MonoBehaviour
     public Image Image;
     public float Duration = 1f;
     public bool PlayOnAwake = true;
-    bool _isPlaying;
+
+    int _currentSpriteIndex;
+    float _timer;
+
     void Awake()
     {
-        if (PlayOnAwake) Play().Forget();
+        if (PlayOnAwake) Play();
+        else enabled = false;
     }
-    
-    [Button]
-    public async UniTaskVoid Play()
+
+    void Update()
     {
-        _isPlaying = true;
-        while (_isPlaying)
+        if (!CanPlay())
         {
-            for (int i = 0; i < Sprites.Length; i++)
-            {
-                Image.sprite = Sprites[i];
-                await UniTask.Delay(TimeSpan.FromSeconds(Duration / Sprites.Length));
-            }
+            enabled = false;
+            return;
         }
+
+        var step = Duration / Sprites.Length;
+        _timer += Time.unscaledDeltaTime;
+
+        if (_timer >= step)
+        {
+            while (_timer >= step)
+            {
+                _timer -= step;
+                _currentSpriteIndex = (_currentSpriteIndex + 1) % Sprites.Length;
+            }
+
+            Image.sprite = Sprites[_currentSpriteIndex];
+        }
+    }
+
+    [Button]
+    public void Play()
+    {
+        if (!CanPlay())
+        {
+            enabled = false;
+            return;
+        }
+
+        _currentSpriteIndex = 0;
+        _timer = 0f;
+        Image.sprite = Sprites[0];
+        enabled = true;
     }
 
     [Button]
     public void Stop()
     {
-        _isPlaying = false;
+        enabled = false;
     }
+
+    bool CanPlay() => Image != null && Sprites != null && Sprites.Length > 0 && Duration > 0f;
 }
