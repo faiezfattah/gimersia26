@@ -38,11 +38,11 @@ MonoBehaviour:
     AddedRules:
     - {fileID: 11400000, guid: 7e0c8697ea93aad4fbbb4fc31ce5523a, type: 2}
   DialogueCommands:
-  - More trees are gone than before...
-  - The forest feels so empty now.
+  - 'what.. how come did this happen? The trees are gone! '
+  - 'this forest feels so empty...  '
   - /switch
-  - I don't feel safe here anymore.
-  - Is there room for everyone?
+  - 'It''s doesnt feel safe here anymore.. '
+  - 'Please save us! Is there any room for everyone? '
   - /switch
-  - Let's not leave anyone behind.
+  - Stick together! do not leave our friends behind!
   TargetAnimalCount: 5
