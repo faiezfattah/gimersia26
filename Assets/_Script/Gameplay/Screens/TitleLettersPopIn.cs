@@ -1,4 +1,6 @@
 using System.Collections.Generic;
+using Alchemy.Inspector;
+using Cysharp.Threading.Tasks;
 using LitMotion;
 using LitMotion.Extensions;
 using UnityEngine;
@@ -27,33 +29,29 @@ namespace Gimersia.Gameplay.Screen
                 _targetScales[i] = _letters[i].localScale;
             }
         }
-
-        private void OnEnable()
-        {
-            Play();
-        }
-
         private void OnDisable()
         {
             CancelAnimations();
         }
-
-        private void Play()
+        [Button]
+        public UniTask Play()
         {
             CancelAnimations();
-
+            MotionHandle handle = MotionHandle.None;
             for (int i = 0; i < _letters.Length; i++)
             {
                 Transform letter = _letters[i];
                 letter.localScale = Vector3.zero;
 
-                MotionHandle handle = LMotion.Create(Vector3.zero, _targetScales[i], duration)
+                handle = LMotion.Create(Vector3.zero, _targetScales[i], duration)
                     .WithDelay(i * letterDelay)
                     .WithEase(ease)
                     .BindToLocalScale(letter);
 
                 _handles.Add(handle);
             }
+
+            return handle.ToUniTask();
         }
 
         private void CancelAnimations()
