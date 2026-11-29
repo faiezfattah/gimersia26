@@ -2,7 +2,6 @@ using System;
 using System.Threading;
 using Cysharp.Threading.Tasks;
 using LitMotion;
-using LitMotion.Extensions;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
@@ -13,13 +12,11 @@ namespace Gimersia.Gameplay.Screen
     {
         [SerializeField] private Image logoImage;
         [SerializeField] private Sprite[] logoSprites;
-        [SerializeField] private float fadeDuration = 0.8f;
+        [SerializeField] private float fadeDuration = 0.2f;
         [SerializeField] private float longDuration = 1.1f;
         [SerializeField] private float shortDuration = 0.25f;
         [SerializeField, Range(0.5f, 1f)] private float finalLogoScale = 0.6f;
         [SerializeField] private string nextSceneName = "MainMenu";
-
-        private const float IntroScaleMultiplier = 1.15f;
 
         private Vector3 _baseLogoScale;
 
@@ -56,58 +53,52 @@ namespace Gimersia.Gameplay.Screen
 
         private async UniTask PlaySequence(CancellationToken cancellationToken)
         {
-            await RevealFirstLogo(cancellationToken);
+            (int index, float duration)[] sequence =
+            {
+                (0, longDuration * 2f),
+                (1, shortDuration),
+                (0, shortDuration),
+                (2, shortDuration),
+                (0, shortDuration),
+                (1, shortDuration),
+                (0, shortDuration),
+                (2, shortDuration),
+                (0, longDuration),
+            };
 
-            int[] fastSequence = { 0, 1, 2, 0, 1, 2 };
-            float totalDuration = Mathf.Max(0f, longDuration) * 2f
-                + Mathf.Max(0f, shortDuration) * fastSequence.Length;
+            float totalDuration = Mathf.Max(0f, fadeDuration);
+            for (int i = 0; i < sequence.Length; i++)
+            {
+                totalDuration += Mathf.Max(0f, sequence[i].duration);
+            }
 
             UniTask shrinking = ShrinkLogos(totalDuration, cancellationToken);
 
-            ShowLogo(1);
-            await Wait(longDuration, cancellationToken);
-
-            ShowLogo(2);
-            await Wait(longDuration, cancellationToken);
-
-            for (int i = 0; i < fastSequence.Length; i++)
+            for (int i = 0; i < sequence.Length; i++)
             {
-                ShowLogo(fastSequence[i]);
-                await Wait(shortDuration, cancellationToken);
+                await ShowLogo(sequence[i].index, i == 0, cancellationToken);
+                await Wait(sequence[i].duration, cancellationToken);
             }
 
             await shrinking;
             SceneManager.LoadScene(nextSceneName);
         }
 
-        private async UniTask RevealFirstLogo(CancellationToken cancellationToken)
+        private async UniTask ShowLogo(int index, bool fadeIn, CancellationToken cancellationToken)
         {
-            logoImage.sprite = logoSprites[0];
-            SetImageAlpha(0f);
-            SetLogoScale(IntroScaleMultiplier);
+            logoImage.sprite = logoSprites[index];
 
-            if (fadeDuration > 0f)
+            if (fadeIn && fadeDuration > 0f)
             {
+                SetImageAlpha(0f);
                 await LMotion.Create(0f, 1f, fadeDuration)
-                    .WithEase(Ease.InOutSine)
+                    .WithEase(Ease.OutQuad)
                     .WithScheduler(MotionScheduler.UpdateRealtime)
-                    .Bind(SetRevealProgress)
+                    .Bind(SetImageAlpha)
                     .ToUniTask(cancellationToken);
             }
 
-            SetRevealProgress(1f);
-        }
-
-        private void ShowLogo(int index)
-        {
-            logoImage.sprite = logoSprites[index];
             SetImageAlpha(1f);
-        }
-
-        private void SetRevealProgress(float progress)
-        {
-            SetImageAlpha(progress);
-            SetLogoScale(Mathf.Lerp(IntroScaleMultiplier, 1f, progress));
         }
 
         private async UniTask ShrinkLogos(float duration, CancellationToken cancellationToken)
@@ -119,7 +110,7 @@ namespace Gimersia.Gameplay.Screen
             }
 
             await LMotion.Create(1f, finalLogoScale, duration)
-                .WithEase(Ease.InOutSine)
+                .WithEase(Ease.Linear)
                 .WithScheduler(MotionScheduler.UpdateRealtime)
                 .Bind(SetLogoScale)
                 .ToUniTask(cancellationToken);
