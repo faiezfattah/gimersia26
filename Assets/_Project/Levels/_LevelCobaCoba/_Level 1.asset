@@ -1,0 +1,40 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7853172b3359c314fa75a85bc5919a11, type: 3}
+  m_Name: _Level 1
+  m_EditorClassIdentifier: Assembly-CSharp::Gimersia.Gameplay.LevelData
+  BusPrefab: {fileID: 3021167631510196767, guid: aa8b0e282691d03498e4c0482652987b, type: 3}
+  BusIcon: {fileID: 0}
+  OverworldPrefab: {fileID: 2785328834418452610, guid: 4f82655dd049221478c9f49b6282a332, type: 3}
+  EntitiesPrefabs:
+  - Id: 
+    EntityPrefab: {fileID: -7231927235395984746, guid: d32da4b805bef45469dd775df8ce1d54, type: 3}
+    AddedRules:
+    - {fileID: 11400000, guid: 37bb91bafc574e245bbe1a350e6850b2, type: 2}
+  - Id: 
+    EntityPrefab: {fileID: -7231927235395984746, guid: c39ddc09ea756ef44bf519887e04dccd, type: 3}
+    AddedRules:
+    - {fileID: 11400000, guid: b26b105ffa9e4504784405d5521d0785, type: 2}
+    - {fileID: 11400000, guid: 9f76d46ea7f5ada4fabc3208e18821a6, type: 2}
+  - Id: 
+    EntityPrefab: {fileID: -7231927235395984746, guid: 867eb61e974faea49baf3eb023314db2, type: 3}
+    AddedRules:
+    - {fileID: 11400000, guid: 9f76d46ea7f5ada4fabc3208e18821a6, type: 2}
+  DialogueCommands:
+  - Beautiful day, isn't it?
+  - The forest is so peaceful.
+  - /switch
+  - Is this the bus?
+  - I'm a little nervous...
+  - /switch
+  - Let's all get on together!
+  TargetAnimalCount: 3
