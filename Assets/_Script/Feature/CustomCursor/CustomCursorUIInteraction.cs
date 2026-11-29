@@ -1,3 +1,4 @@
+using Reflex.Attributes;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
@@ -8,6 +9,7 @@ namespace Gimersia.Feature.CustomCursor
     [DefaultExecutionOrder(-100)]
     public class CustomCursorUIInteraction : MonoBehaviour
     {
+        [Inject] CustomCursorController _cursor;
         public static CustomCursorUIInteraction Instance { get; private set; }
 
         EventSystem _eventSystem;
@@ -35,7 +37,7 @@ namespace Gimersia.Feature.CustomCursor
 
         void Update()
         {
-            if (Mouse.current == null || CustomCursorController.Instance == null)
+            if (Mouse.current == null)
                 return;
 
             var button = FindButtonUnderPointer();
@@ -48,12 +50,12 @@ namespace Gimersia.Feature.CustomCursor
 
             if (_isPressingButton)
             {
-                CustomCursorController.Instance.SetMode(CustomCursorMode.ButtonPressed);
+                _cursor.SetMode(CustomCursorMode.ButtonPressed);
                 return;
             }
 
             if (button != null)
-                CustomCursorController.Instance.SetMode(CustomCursorMode.Default);
+                _cursor.SetMode(CustomCursorMode.Default);
         }
 
         Button FindButtonUnderPointer()

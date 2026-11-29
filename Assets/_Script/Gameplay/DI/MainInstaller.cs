@@ -1,6 +1,7 @@
 using System;
 using Gimersia.Core;
 using Gimersia.Feature.Blackbar;
+using Gimersia.Feature.CustomCursor;
 using Gimersia.Feature.Screens;
 using Reflex.Core;
 using UnityEngine;
@@ -17,6 +18,7 @@ namespace Gimersia.Gameplay.DI {
         [SerializeField] ScreenManager _screens;
         [SerializeField] Camera _camera;
         [SerializeField] BlackbarManager _blackbar;
+        [SerializeField] CustomCursorController _cursor;
         public void InstallBindings(ContainerBuilder builder)
         {
             builder
@@ -26,6 +28,7 @@ namespace Gimersia.Gameplay.DI {
                 .RegisterValue(_screens)
                 .RegisterValue(_camera)
                 .RegisterValue(_blackbar)
+                .RegisterValue(_cursor)
                 .RegisterType(typeof(LevelSystem), Lifetime.Singleton, Resolution.Eager)
                 .RegisterType(typeof(GameplayInteractionCoordinator), Lifetime.Singleton, Resolution.Eager)
                 .RegisterType(typeof(OccupancyManager), Lifetime.Singleton, Resolution.Eager)

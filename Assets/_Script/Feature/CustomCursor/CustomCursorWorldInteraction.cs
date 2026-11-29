@@ -1,4 +1,5 @@
 using Gimersia.Feature.DragAndDrop;
+using Reflex.Attributes;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -6,6 +7,7 @@ namespace Gimersia.Feature.CustomCursor
 {
     public class CustomCursorWorldInteraction : MonoBehaviour
     {
+        [Inject] CustomCursorController _cursor;
         [SerializeField] Camera _worldCamera;
 
         bool _isDragging;
@@ -26,10 +28,9 @@ namespace Gimersia.Feature.CustomCursor
 
         void Update()
         {
-            if (Mouse.current == null || CustomCursorController.Instance == null)
-                return;
-            if (CustomCursorController.Instance.IsButtonPressed)
-                return;
+            if (Mouse.current == null) return;
+            if (_cursor.IsButtonPressed) return;
+            
             if (CustomCursorUIInteraction.Instance != null &&
                 CustomCursorUIInteraction.Instance.IsPointerOverButton)
                 return;
@@ -42,19 +43,18 @@ namespace Gimersia.Feature.CustomCursor
                 _isDragging = false;
 
             if (_isDragging)
-                CustomCursorController.Instance.SetMode(CustomCursorMode.Dragging);
+                _cursor.SetMode(CustomCursorMode.Dragging);
             else if (draggable != null)
-                CustomCursorController.Instance.SetMode(CustomCursorMode.Draggable);
+                _cursor.SetMode(CustomCursorMode.Draggable);
             else
-                CustomCursorController.Instance.SetMode(CustomCursorMode.Default);
+                _cursor.SetMode(CustomCursorMode.Default);
         }
 
         Vector3 GetMouseWorldPosition()
         {
             var mousePosition = Mouse.current.position.ReadValue();
             var depth = Mathf.Abs(_worldCamera.transform.position.z);
-            var worldPosition = _worldCamera.ScreenToWorldPoint(
-                new Vector3(mousePosition.x, mousePosition.y, depth));
+            var worldPosition = _worldCamera.ScreenToWorldPoint(new Vector3(mousePosition.x, mousePosition.y, depth));
             worldPosition.z = 0f;
             return worldPosition;
         }

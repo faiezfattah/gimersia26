@@ -14,7 +14,6 @@ namespace Gimersia.Feature.CustomCursor
 
     public class CustomCursorController : MonoBehaviour
     {
-        public static CustomCursorController Instance { get; private set; }
         public bool IsButtonPressed => _currentMode == CustomCursorMode.ButtonPressed;
 
         [Header("Cursor Assets")]
@@ -33,17 +32,6 @@ namespace Gimersia.Feature.CustomCursor
 
         void Awake()
         {
-            if (Instance == null)
-            {
-                Instance = this;
-                DontDestroyOnLoad(gameObject);
-            }
-            else
-            {
-                Destroy(gameObject);
-                return;
-            }
-
             if (_cursorCanvas == null || _cursorImage == null)
             {
                 Debug.LogError(
@@ -54,11 +42,7 @@ namespace Gimersia.Feature.CustomCursor
             }
 
             _cursorImage.raycastTarget = false;
-        }
-
-        void OnEnable()
-        {
-            Cursor.visible = false;
+            
             SetMode(CustomCursorMode.Default);
         }
 
@@ -79,21 +63,9 @@ namespace Gimersia.Feature.CustomCursor
             _cursorImage.rectTransform.anchoredPosition = localPosition;
         }
 
-        void OnDisable()
-        {
-            Cursor.visible = true;
-        }
-
-        void OnDestroy()
-        {
-            if (Instance == this)
-                Instance = null;
-        }
-
         public void SetMode(CustomCursorMode mode)
         {
-            if (_currentMode == mode)
-                return;
+            if (_currentMode == mode) return;
 
             var sprite = mode switch
             {
@@ -105,9 +77,7 @@ namespace Gimersia.Feature.CustomCursor
 
             if (sprite == null)
             {
-                Debug.LogError(
-                    $"{nameof(CustomCursorController)} has no cursor sprite assigned for {mode}.",
-                    this);
+                Debug.LogError($"{nameof(CustomCursorController)} has no cursor sprite assigned for {mode}.", this);
                 _currentMode = mode;
                 return;
             }
