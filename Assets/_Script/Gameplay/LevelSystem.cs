@@ -45,7 +45,7 @@ namespace Gimersia.Gameplay
             if (hasError) return;
 
             await _screens.HideCurrent();
-            await BeginLevel(data, playIntroCutscene: false);
+            await BeginLevel(data, playIntroCutscene: true);
         }
 
         public void Submit()
@@ -68,20 +68,6 @@ namespace Gimersia.Gameplay
                 }
             }
             return !hasViolation;
-        }
-        
-        async UniTask StartLevel()
-        {
-            _input.Main.MouseInput.Disable();
-            var data = _levelDatas[_currentLevelIndex];
-
-            _hud.Hide();
-            _hud.UpdateLevel(data);
-
-            LoadOverworld(data);
-
-            await _screens.HideCurrent();
-            await BeginLevel(data, playIntroCutscene: true);
         }
 
         void LoadOverworld(LevelData data)
@@ -122,20 +108,22 @@ namespace Gimersia.Gameplay
 
         async UniTaskVoid NextLevel()
         {
-            await _currentBus.AnimateOut();
 
             var data = _levelDatas[_currentLevelIndex];
             var occupantCount = _judge.GetOccupantCount(GridType.Stage);
             var target = data.TargetAnimalCount;
             var rating = (float)occupantCount / target;
 
-            await _screens.ShowScreen("Recap", new RecapScreen.RecapScreenData
-            {
-                Score = occupantCount,
-                Target = target,
-                Rating = rating,
-                BusIcon = data.BusIcon,
-            });
+            await UniTask.WhenAll(
+                _currentBus.AnimateOut(),
+                _screens.ShowScreen("Recap", new RecapScreen.RecapScreenData
+                {
+                    Score = occupantCount,
+                    Target = target,
+                    Rating = rating,
+                    BusIcon = data.BusIcon,
+                })
+            );
 
             // cleanup
             Destroy(_currentBus.gameObject);
@@ -147,7 +135,17 @@ namespace Gimersia.Gameplay
 
             if (_currentLevelIndex < _levelDatas.Length)
             {
-                StartLevel().Forget();
+                _input.Main.MouseInput.Disable();
+    
+                _hud.Hide().Forget();
+                _hud.UpdateLevel(data);
+
+                LoadOverworld(data);
+
+                await UniTask.Delay(500);
+
+                _screens.HideCurrent().Forget();
+                BeginLevel(data, playIntroCutscene: true).Forget();
                 return;
             }
             

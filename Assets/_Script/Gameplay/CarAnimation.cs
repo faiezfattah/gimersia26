@@ -13,13 +13,15 @@ namespace Gimersia.Gameplay {
         public float duration = 1f;
 
         [Button]
-        public UniTask AnimateIn()
+        public async UniTask AnimateIn()
         {
-            return LMotion
+            // bus jalan
+            await LMotion
                 .Create(FromY, 0f, duration)
                 .WithEase(EaseIn)
                 .BindToPositionY(transform)
-                .ToUniTask();
+                .AddTo(this);
+            // bus stop
         }
         [Button]
         public UniTask AnimateOut()
@@ -28,6 +30,7 @@ namespace Gimersia.Gameplay {
                 .Create(0f, ToY, duration)
                 .WithEase(EaseOut)
                 .BindToPositionY(transform)
+                .AddTo(this)
                 .ToUniTask();
         }
     }

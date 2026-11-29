@@ -172,7 +172,7 @@ MonoBehaviour:
   longDuration: 2
   shortDuration: 0.4
   finalLogoScale: 0.8
-  nextSceneName: MainMenu
+  nextSceneName: Main
 --- !u!1 &294674457
 GameObject:
   m_ObjectHideFlags: 0

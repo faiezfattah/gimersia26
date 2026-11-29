@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using Cysharp.Threading.Tasks;
+using Gimersia.Core;
 using Gimersia.Feature.Blackbar;
 using Gimersia.Feature.Occupancy;
 using UnityEngine;
@@ -13,13 +14,15 @@ namespace Gimersia.Gameplay {
         Occupant _currentSpeaker;
         Camera _camera;
         BlackbarManager _blackbar;
+        InputMap _map;
         static Vector3 _defaultCameraPos = new Vector3(0, 0, -10);
-        public CutsceneSystem(DialogueSystem system, OccupancyManager occupancy, Camera camera, BlackbarManager blackbar)
+        public CutsceneSystem(DialogueSystem system, OccupancyManager occupancy, Camera camera, BlackbarManager blackbar, InputMap map)
         {
             _system = system;
             _occupancy = occupancy;
             _camera = camera;
             _blackbar = blackbar;
+            _map = map;
         }
 
         public async UniTask PlayIntro(CarAnimation car, string[] commands)
@@ -61,7 +64,7 @@ namespace Gimersia.Gameplay {
                             break;
                         default:
                             _system.ShowDialogue(_currentSpeaker.transform, commands[i]);
-                            await UniTask.Delay(1000);  // TODO await user input
+                            await UniTask.WaitUntil(_map, map => map.Main.AdvanceDialogue.WasPressedThisFrame());
                             _system.HideDialogue(_currentSpeaker.transform);
                             break;
                     }

@@ -120,10 +120,22 @@ namespace Gimersia.Gameplay
         }
         public bool TryDropEntity(Entity entity, Occupiable destination)
         {
+            return TryDropEntity(entity, destination, out _, out _);
+        }
+
+        public bool TryDropEntity(
+            Entity entity,
+            Occupiable destination,
+            out Occupant swappedOccupant,
+            out Occupiable swappedDestination)
+        {
+            swappedOccupant = null;
+            swappedDestination = null;
+
             if (entity == null)
                 return false;
 
-            return _occupancyManager.TryMoveOccupant(entity.occupant, destination);
+            return _occupancyManager.TryMoveOccupant(entity.occupant, destination, out swappedOccupant, out swappedDestination);
         }
 
         void UpdateViolationVisuals()

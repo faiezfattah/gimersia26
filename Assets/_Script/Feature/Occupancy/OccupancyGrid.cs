@@ -124,6 +124,10 @@ namespace Gimersia.Feature.Occupancy
         {
             return _occupancyGrid.TryGetValue(position, out occupiable);
         }
+        public bool TryGetOccupantAt(Vector2Int position, out Occupant occupant)
+        {
+            return _occupants.TryGetValue(position, out occupant);
+        }
 
         /// <returns>true if there is a violation</returns>
         public bool GetViolations(List<Violation> into)
@@ -143,7 +147,12 @@ namespace Gimersia.Feature.Occupancy
             return GetViolationsAt(occupant, cell, null, into);
         }
 
-        public bool TryGetSimulatedViolations(Occupant occupant, Occupiable destination, List<Violation> into)
+        public bool TryGetSimulatedViolations(
+            Occupant occupant,
+            Occupiable destination,
+            List<Violation> into,
+            OccupancyGrid swappedSourceGrid = null,
+            Vector2Int? swappedSourcePosition = null)
         {
             if (occupant == null || destination == null || destination.Grid != this)
                 return false;
@@ -153,14 +162,27 @@ namespace Gimersia.Feature.Occupancy
                 occupiable != destination)
                 return false;
 
+            Occupant swappedOccupant = null;
+            Vector2Int? swappedCell = null;
             if (_occupants.TryGetValue(simulatedPosition, out var occupantAtDestination) &&
-                occupantAtDestination != occupant)
-                return false;
+                occupantAtDestination != occupant &&
+                swappedSourceGrid == this &&
+                swappedSourcePosition.HasValue)
+            {
+                swappedOccupant = occupantAtDestination;
+                swappedCell = swappedSourcePosition.Value;
+            }
 
-            return GetViolationsAt(occupant, simulatedPosition, occupant, into);
+            return GetViolationsAt(occupant, simulatedPosition, occupant, into, swappedOccupant, swappedCell);
         }
 
-        bool GetViolationsAt(Occupant occupant, Vector2Int cell, Occupant simulatedOccupant, List<Violation> into)
+        bool GetViolationsAt(
+            Occupant occupant,
+            Vector2Int cell,
+            Occupant simulatedOccupant,
+            List<Violation> into,
+            Occupant swappedOccupant = null,
+            Vector2Int? swappedCell = null)
         {
             var hasViolation = false;
 
@@ -171,7 +193,7 @@ namespace Gimersia.Feature.Occupancy
 
                 foreach (var scopedCell in GetCellInScope(cell, rule.Scope, rule.Extent))
                 {
-                    var (entity, tile) = ResolveSubjectFlags(rule.Subject, scopedCell, simulatedOccupant, cell);
+                    var (entity, tile) = ResolveSubjectFlags(rule.Subject, scopedCell, simulatedOccupant, cell, swappedOccupant, swappedCell);
 
                     var entityMatch = (entity & rule.TargetEntity) != 0;
                     var tileMatch = (tile & rule.TargetTile) != 0;
@@ -208,7 +230,9 @@ namespace Gimersia.Feature.Occupancy
             Subject subject,
             Vector2Int cell,
             Occupant simulatedOccupant,
-            Vector2Int simulatedPosition)
+            Vector2Int simulatedPosition,
+            Occupant swappedOccupant,
+            Vector2Int? swappedCell)
         {
             EntityTraitFlags entity = 0;
             TileTraitFlags tile = 0;
@@ -218,6 +242,10 @@ namespace Gimersia.Feature.Occupancy
                 if (simulatedOccupant != null && cell == simulatedPosition)
                 {
                     entity = simulatedOccupant.Traits;
+                }
+                else if (swappedOccupant != null && swappedCell.HasValue && cell == swappedCell.Value)
+                {
+                    entity = swappedOccupant.Traits;
                 }
                 else if (_occupants.TryGetValue(cell, out var occupant))
                 {

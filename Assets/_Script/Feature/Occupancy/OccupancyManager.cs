@@ -52,7 +52,7 @@ public class OccupancyManager
     public void AddGrid(OccupancyGrid grid)
     {
         if (!_grids.Contains(grid)) _grids.Add(grid);
-        else Debug.LogError($"Grid {grid.name} is already registered in JudgingSystem. {string.Join(", ", _grids)}");
+        else Debug.LogError($"Grid {grid.name} is already registered in JudgingSystem.");
     }
     public void RemoveGrid(OccupancyGrid grid)
     {
@@ -92,6 +92,18 @@ public class OccupancyManager
 
     public bool TryMoveOccupant(Occupant occupant, Occupiable destination)
     {
+        return TryMoveOccupant(occupant, destination, out _, out _);
+    }
+
+    public bool TryMoveOccupant(
+        Occupant occupant,
+        Occupiable destination,
+        out Occupant swappedOccupant,
+        out Occupiable swappedDestination)
+    {
+        swappedOccupant = null;
+        swappedDestination = null;
+
         if (occupant == null || destination == null || destination.Grid == null)
         {
             Debug.LogError($"Invalid occupant or destination. Occupant: {occupant}, Destination: {destination}");
@@ -112,7 +124,16 @@ public class OccupancyManager
                 EventBus.Raise(new OccupantMovedEvent(occupant, sourceGrid, destinationPosition, destinationGrid, destinationPosition));
                 return true;
             }
-            return false;
+
+            return TrySwapOccupants(
+                occupant,
+                wasPicked,
+                sourceGrid,
+                sourcePosition,
+                destinationGrid,
+                destinationPosition,
+                out swappedOccupant,
+                out swappedDestination);
         }
 
         if (!wasPicked && sourceGrid != null && sourcePosition.HasValue)
@@ -137,6 +158,76 @@ public class OccupancyManager
             sourceGrid.TryOccupy(occupant, sourcePosition.Value);
             
         return false;
+    }
+
+    bool TrySwapOccupants(
+        Occupant occupant,
+        bool wasPicked,
+        OccupancyGrid sourceGrid,
+        Vector2Int? sourcePosition,
+        OccupancyGrid destinationGrid,
+        Vector2Int destinationPosition,
+        out Occupant swappedOccupant,
+        out Occupiable swappedDestination)
+    {
+        swappedOccupant = null;
+        swappedDestination = null;
+
+        if (sourceGrid == null || !sourcePosition.HasValue)
+            return false;
+
+        if (!destinationGrid.TryGetOccupantAt(destinationPosition, out var existingOccupant) ||
+            existingOccupant == null ||
+            existingOccupant == occupant)
+            return false;
+
+        if (!sourceGrid.TryGetTileAt(sourcePosition.Value, out var sourceOccupiable))
+            return false;
+
+        if (!destinationGrid.TryVacate(existingOccupant))
+            return false;
+
+        if (!wasPicked && !sourceGrid.TryVacate(occupant))
+        {
+            destinationGrid.TryOccupy(existingOccupant, destinationPosition);
+            return false;
+        }
+
+        if (!destinationGrid.TryOccupy(occupant, destinationPosition))
+        {
+            destinationGrid.TryOccupy(existingOccupant, destinationPosition);
+            if (!wasPicked) sourceGrid.TryOccupy(occupant, sourcePosition.Value);
+            return false;
+        }
+
+        if (!sourceGrid.TryOccupy(existingOccupant, sourcePosition.Value))
+        {
+            destinationGrid.TryVacate(occupant);
+            destinationGrid.TryOccupy(existingOccupant, destinationPosition);
+            if (!wasPicked) sourceGrid.TryOccupy(occupant, sourcePosition.Value);
+            return false;
+        }
+
+        if (wasPicked) ClearPickedState();
+
+        swappedOccupant = existingOccupant;
+        swappedDestination = sourceOccupiable;
+
+        EventBus.Raise(new OccupantMovedEvent(
+            occupant,
+            sourceGrid,
+            sourcePosition.Value,
+            destinationGrid,
+            destinationPosition));
+
+        EventBus.Raise(new OccupantMovedEvent(
+            existingOccupant,
+            destinationGrid,
+            destinationPosition,
+            sourceGrid,
+            sourcePosition.Value));
+
+        return true;
     }
 
     void ClearPickedState()
@@ -170,7 +261,11 @@ public class OccupancyManager
         if (occupant == null || destination == null || destination.Grid == null)
             return false;
 
-        return destination.Grid.TryGetSimulatedViolations(occupant, destination, into);
+        var wasPicked = occupant == _pickedOccupant;
+        var sourceGrid = wasPicked ? _pickedSourceGrid : occupant.Grid;
+        var sourcePosition = wasPicked ? _pickedSourcePosition : occupant.Position;
+
+        return destination.Grid.TryGetSimulatedViolations(occupant, destination, into, sourceGrid, sourcePosition);
     }
     public void HideAllTileMarkers()
     {

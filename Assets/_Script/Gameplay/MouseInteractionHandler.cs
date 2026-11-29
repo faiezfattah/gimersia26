@@ -141,7 +141,7 @@ namespace Gimersia.Gameplay
         {
             var draggedObject = _currentDraggedObject;
             var entity = draggedObject.GetComponent<Entity>();
-            var accepted = TryAcceptDrop(draggedObject, dropTarget);
+            var accepted = TryAcceptDrop(draggedObject, dropTarget, out var swappedOccupant, out var swappedDestination);
 
             if (!accepted && entity != null)
                 _interactionCoordinator.CancelPickUp(entity);
@@ -157,10 +157,27 @@ namespace Gimersia.Gameplay
                 dropTarget?.GetComponent<Occupiable>(),
                 dropTarget != null ? dropTarget.transform.position : Vector3.zero,
                 accepted));
+
+            if (accepted && swappedOccupant != null && swappedDestination != null &&
+                swappedOccupant.TryGetComponent(out Entity swappedEntity))
+            {
+                EventBus.Raise(new EntityDropEvent(
+                    swappedEntity,
+                    swappedDestination,
+                    swappedDestination.transform.position,
+                    true));
+            }
         }
 
-        bool TryAcceptDrop(Draggable draggedObject, Droppable dropTarget)
+        bool TryAcceptDrop(
+            Draggable draggedObject,
+            Droppable dropTarget,
+            out Occupant swappedOccupant,
+            out Occupiable swappedDestination)
         {
+            swappedOccupant = null;
+            swappedDestination = null;
+
             if (draggedObject == null || dropTarget == null)
                 return false;
 
@@ -170,11 +187,34 @@ namespace Gimersia.Gameplay
             if (!dropTarget.TryGetComponent(out Occupiable destination))
                 return false;
 
-            if (!_interactionCoordinator.TryDropEntity(entity, destination))
+            if (!_interactionCoordinator.TryDropEntity(entity, destination, out swappedOccupant, out swappedDestination))
                 return false;
 
             draggedObject.transform.parent = dropTarget.transform;
+            PlaceSwappedOccupant(swappedOccupant, swappedDestination);
             return true;
+        }
+
+        static void PlaceSwappedOccupant(Occupant swappedOccupant, Occupiable swappedDestination)
+        {
+            if (swappedOccupant == null || swappedDestination == null)
+                return;
+
+            swappedOccupant.transform.parent = swappedDestination.transform;
+
+            if (swappedOccupant.TryGetComponent(out Draggable swappedDraggable))
+            {
+                swappedDraggable.ResetRotation();
+                if (swappedDestination.TryGetComponent(out Droppable swappedDroppable))
+                {
+                    swappedDraggable.EndDrag(swappedDroppable);
+                    return;
+                }
+            }
+
+            swappedOccupant.transform.position = swappedDestination.TryGetComponent(out Droppable droppable)
+                ? droppable.transform.position + (Vector3)droppable.Offset
+                : swappedDestination.transform.position;
         }
 
         Vector3 GetMouseWorldPosition()

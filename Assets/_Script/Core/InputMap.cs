@@ -111,6 +111,15 @@ namespace Gimersia.Core
                     ""processors"": """",
                     ""interactions"": """",
                     ""initialStateCheck"": false
+                },
+                {
+                    ""name"": ""Advance Dialogue"",
+                    ""type"": ""Button"",
+                    ""id"": ""200b7225-7cde-49f1-bcee-1a505189ab2c"",
+                    ""expectedControlType"": """",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false
                 }
             ],
             ""bindings"": [
@@ -133,6 +142,28 @@ namespace Gimersia.Core
                     ""processors"": """",
                     ""groups"": "";Keyboard&Mouse"",
                     ""action"": ""Mouse Input"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""9daaa5e8-b83e-4280-89c9-2ab61424249b"",
+                    ""path"": ""<Mouse>/leftButton"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""Advance Dialogue"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""938f8ea3-9662-49e0-a5ec-4a139687d765"",
+                    ""path"": ""<Keyboard>/space"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""Advance Dialogue"",
                     ""isComposite"": false,
                     ""isPartOfComposite"": false
                 }
@@ -722,6 +753,7 @@ namespace Gimersia.Core
             m_Main = asset.FindActionMap("Main", throwIfNotFound: true);
             m_Main_Pause = m_Main.FindAction("Pause", throwIfNotFound: true);
             m_Main_MouseInput = m_Main.FindAction("Mouse Input", throwIfNotFound: true);
+            m_Main_AdvanceDialogue = m_Main.FindAction("Advance Dialogue", throwIfNotFound: true);
             // UI
             m_UI = asset.FindActionMap("UI", throwIfNotFound: true);
             m_UI_Navigate = m_UI.FindAction("Navigate", throwIfNotFound: true);
@@ -817,6 +849,7 @@ namespace Gimersia.Core
         private List<IMainActions> m_MainActionsCallbackInterfaces = new List<IMainActions>();
         private readonly InputAction m_Main_Pause;
         private readonly InputAction m_Main_MouseInput;
+        private readonly InputAction m_Main_AdvanceDialogue;
         /// <summary>
         /// Provides access to input actions defined in input action map "Main".
         /// </summary>
@@ -836,6 +869,10 @@ namespace Gimersia.Core
             /// Provides access to the underlying input action "Main/MouseInput".
             /// </summary>
             public InputAction @MouseInput => m_Wrapper.m_Main_MouseInput;
+            /// <summary>
+            /// Provides access to the underlying input action "Main/AdvanceDialogue".
+            /// </summary>
+            public InputAction @AdvanceDialogue => m_Wrapper.m_Main_AdvanceDialogue;
             /// <summary>
             /// Provides access to the underlying input action map instance.
             /// </summary>
@@ -868,6 +905,9 @@ namespace Gimersia.Core
                 @MouseInput.started += instance.OnMouseInput;
                 @MouseInput.performed += instance.OnMouseInput;
                 @MouseInput.canceled += instance.OnMouseInput;
+                @AdvanceDialogue.started += instance.OnAdvanceDialogue;
+                @AdvanceDialogue.performed += instance.OnAdvanceDialogue;
+                @AdvanceDialogue.canceled += instance.OnAdvanceDialogue;
             }
 
             /// <summary>
@@ -885,6 +925,9 @@ namespace Gimersia.Core
                 @MouseInput.started -= instance.OnMouseInput;
                 @MouseInput.performed -= instance.OnMouseInput;
                 @MouseInput.canceled -= instance.OnMouseInput;
+                @AdvanceDialogue.started -= instance.OnAdvanceDialogue;
+                @AdvanceDialogue.performed -= instance.OnAdvanceDialogue;
+                @AdvanceDialogue.canceled -= instance.OnAdvanceDialogue;
             }
 
             /// <summary>
@@ -1199,6 +1242,13 @@ namespace Gimersia.Core
             /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
             /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
             void OnMouseInput(InputAction.CallbackContext context);
+            /// <summary>
+            /// Method invoked when associated input action "Advance Dialogue" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
+            /// </summary>
+            /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
+            /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
+            /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
+            void OnAdvanceDialogue(InputAction.CallbackContext context);
         }
         /// <summary>
         /// Interface to implement callback methods for all input action callbacks associated with input actions defined by "UI" which allows adding and removing callbacks.
