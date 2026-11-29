@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Avoid Water
   m_EditorClassIdentifier: Assembly-CSharp::Gimersia.Feature.Occupancy.Rule
   ErrorDialogue: I hate water
-  WantText: Don't like water
+  WantText: Duh! dont wanna be wet today.
   Subject: 2
   Scope: 0
   Extent: 1

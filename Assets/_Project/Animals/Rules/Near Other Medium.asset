@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Near Other Medium
   m_EditorClassIdentifier: Assembly-CSharp::Gimersia.Feature.Occupancy.Rule
   ErrorDialogue: Wheres my fren..
-  WantText: Want to be near other medium sized animal
+  WantText: My guys! where are you?
   Subject: 1
   Scope: 2
   Extent: 1

@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Near Other Big
   m_EditorClassIdentifier: Assembly-CSharp::Gimersia.Feature.Occupancy.Rule
   ErrorDialogue: I'm unprotected
-  WantText: Want to be near big animal
+  WantText: i feel unsafe...
   Subject: 1
   Scope: 1
   Extent: 1

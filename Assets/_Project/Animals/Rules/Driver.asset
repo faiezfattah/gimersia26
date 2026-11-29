@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8260f8b3ea419cb4c8908e4ee5e67f69, type: 3}
   m_Name: Driver
   m_EditorClassIdentifier: Assembly-CSharp::Gimersia.Feature.Occupancy.Rule
-  ErrorDialogue: I want to drive...
+  ErrorDialogue: I want to vrroom vroom!
   WantText: I want to drive!
   Subject: 2
   Scope: 0
