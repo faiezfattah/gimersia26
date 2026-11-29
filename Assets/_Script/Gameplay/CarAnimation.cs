@@ -1,5 +1,6 @@
 using Alchemy.Inspector;
 using Cysharp.Threading.Tasks;
+using Gimersia.Core;
 using LitMotion;
 using LitMotion.Extensions;
 using UnityEngine;
@@ -15,18 +16,30 @@ namespace Gimersia.Gameplay {
         [Button]
         public async UniTask AnimateIn()
         {
-            // bus jalan
+            var audioSystem = FMODAudioSystem.Instance;
+            if (audioSystem == null)
+                Debug.LogError($"{nameof(CarAnimation)} requires an active {nameof(FMODAudioSystem)}.", this);
+
+            audioSystem?.PlayBusStop();
+
             await LMotion
                 .Create(FromY, 0f, duration)
                 .WithEase(EaseIn)
                 .BindToPositionY(transform)
-                .AddTo(this);
-            // bus stop
+                .AddTo(this)
+                .ToUniTask();
         }
+
         [Button]
-        public UniTask AnimateOut()
+        public async UniTask AnimateOut()
         {
-            return LMotion
+            var audioSystem = FMODAudioSystem.Instance;
+            if (audioSystem == null)
+                Debug.LogError($"{nameof(CarAnimation)} requires an active {nameof(FMODAudioSystem)}.", this);
+            else
+                audioSystem.PlayBusDriving();
+
+            await LMotion
                 .Create(0f, ToY, duration)
                 .WithEase(EaseOut)
                 .BindToPositionY(transform)

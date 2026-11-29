@@ -1,0 +1,132 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &3757659470762684930
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1147139340288312923}
+  - component: {fileID: 7955342014935597957}
+  m_Layer: 0
+  m_Name: AudioSystem
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1147139340288312923
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3757659470762684930}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 962.093, y: -162.86087, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &7955342014935597957
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3757659470762684930}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 91f437f8a6ac4c3a9c56f6d681da328c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Gimersia.Core.FMODAudioSystem
+  backgroundMusic:
+    Guid:
+      Data1: 1756470173
+      Data2: 1150626752
+      Data3: 477188008
+      Data4: -2062442167
+    Path: event:/BGM/Music_Gameplay
+  dropOnGrass:
+    Guid:
+      Data1: 0
+      Data2: 0
+      Data3: 0
+      Data4: 0
+    Path: 
+  dropOnWater:
+    Guid:
+      Data1: 0
+      Data2: 0
+      Data3: 0
+      Data4: 0
+    Path: 
+  dropOnBus:
+    Guid:
+      Data1: 0
+      Data2: 0
+      Data3: 0
+      Data4: 0
+    Path: 
+  pickup:
+    Guid:
+      Data1: 0
+      Data2: 0
+      Data3: 0
+      Data4: 0
+    Path: 
+  busStop:
+    Guid:
+      Data1: 648238469
+      Data2: 1286442687
+      Data3: 1239448251
+      Data4: 1664000128
+    Path: event:/SFX/SFX_Bus_MoveToStop
+  busDriving:
+    Guid:
+      Data1: 359502262
+      Data2: 1314088773
+      Data3: 1697251231
+      Data4: 630640
+    Path: event:/SFX/SFX_Bus_StopToMove
+  submitSuccess:
+    Guid:
+      Data1: 0
+      Data2: 0
+      Data3: 0
+      Data4: 0
+    Path: 
+  submitFail:
+    Guid:
+      Data1: 0
+      Data2: 0
+      Data3: 0
+      Data4: 0
+    Path: 
+  buttonClick:
+    Guid:
+      Data1: -1226757548
+      Data2: 1290944325
+      Data3: -1419332215
+      Data4: 1520101986
+    Path: event:/SFX/SFX_Button_General
+  buttonHover:
+    Guid:
+      Data1: -1506484022
+      Data2: 1155463127
+      Data3: -385796479
+      Data4: 1565549435
+    Path: event:/SFX/SFX_Button_General_Hover
+  progressCheckpoint:
+    Guid:
+      Data1: 0
+      Data2: 0
+      Data3: 0
+      Data4: 0
+    Path: 
+  animalDialogueSets: []
+  progressPitchMaximum: 1.5

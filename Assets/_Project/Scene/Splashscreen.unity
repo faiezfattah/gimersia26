@@ -185,6 +185,7 @@ GameObject:
   - component: {fileID: 294674459}
   - component: {fileID: 294674458}
   - component: {fileID: 294674461}
+  - component: {fileID: 294674462}
   m_Layer: 0
   m_Name: Main Camera
   m_TagString: MainCamera
@@ -310,6 +311,20 @@ MonoBehaviour:
     m_VarianceClampScale: 0.9
     m_ContrastAdaptiveSharpening: 0
   m_Version: 2
+--- !u!114 &294674462
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 294674457}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 86c6556701af9e04380698b89f691b6e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: FMODUnity::FMODUnity.StudioListener
+  nonRigidbodyVelocity: 0
+  attenuationObject: {fileID: 0}
 --- !u!1 &294768952
 GameObject:
   m_ObjectHideFlags: 0
@@ -769,6 +784,63 @@ MonoBehaviour:
   m_ShadowLayerMask: 1
   m_RenderingLayers: 1
   m_ShadowRenderingLayers: 1
+--- !u!1001 &6317910031150639585
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 1147139340288312923, guid: eef39a12ff21d5041908cf9d5b8f7f9d, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 962.093
+      objectReference: {fileID: 0}
+    - target: {fileID: 1147139340288312923, guid: eef39a12ff21d5041908cf9d5b8f7f9d, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -162.86087
+      objectReference: {fileID: 0}
+    - target: {fileID: 1147139340288312923, guid: eef39a12ff21d5041908cf9d5b8f7f9d, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1147139340288312923, guid: eef39a12ff21d5041908cf9d5b8f7f9d, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1147139340288312923, guid: eef39a12ff21d5041908cf9d5b8f7f9d, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1147139340288312923, guid: eef39a12ff21d5041908cf9d5b8f7f9d, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1147139340288312923, guid: eef39a12ff21d5041908cf9d5b8f7f9d, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1147139340288312923, guid: eef39a12ff21d5041908cf9d5b8f7f9d, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1147139340288312923, guid: eef39a12ff21d5041908cf9d5b8f7f9d, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1147139340288312923, guid: eef39a12ff21d5041908cf9d5b8f7f9d, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3757659470762684930, guid: eef39a12ff21d5041908cf9d5b8f7f9d, type: 3}
+      propertyPath: m_Name
+      value: AudioSystem
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: eef39a12ff21d5041908cf9d5b8f7f9d, type: 3}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
@@ -778,3 +850,4 @@ SceneRoots:
   - {fileID: 1932368219}
   - {fileID: 622550860}
   - {fileID: 1692986670}
+  - {fileID: 6317910031150639585}

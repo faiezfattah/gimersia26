@@ -96,7 +96,7 @@ MonoBehaviour:
   Path: Assets/StreamingAssets/FMOD/Desktop/Master.bank
   Name: Master
   StudioPath: bank:/Master
-  lastModified: 639315846540865554
+  lastModified: 639315899888844244
   FileSizes: []
   Exists: 1
 --- !u!114 &-5274364500150938288
@@ -249,7 +249,7 @@ MonoBehaviour:
   Path: Assets/StreamingAssets/FMOD/Desktop/Master.strings.bank
   Name: Master.strings
   StudioPath: bank:/Master.strings
-  lastModified: 639315846540891331
+  lastModified: 639315899888874376
   FileSizes:
   - Name: 
     Value: 1548
@@ -321,7 +321,7 @@ MonoBehaviour:
   StringsBanks:
   - {fileID: -2077922561696622914}
   cacheVersion: 131861
-  cacheTime: 639315846540891331
+  cacheTime: 639315899888874376
   SerializableEventsDict:
   - key: event:/SFX/SFX_BarCheckpoint
     index: 0
@@ -412,7 +412,7 @@ MonoBehaviour:
   Parameters: []
   MinDistance: 1
   MaxDistance: 20
-  Length: 6666
+  Length: 2500
 --- !u!114 &2147531839443396420
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -493,7 +493,7 @@ MonoBehaviour:
   Parameters: []
   MinDistance: 1
   MaxDistance: 20
-  Length: 6666
+  Length: 2500
 --- !u!114 &7289091346660451022
 MonoBehaviour:
   m_ObjectHideFlags: 0
