@@ -10,6 +10,7 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 using Alchemy.Serialization;
+using Cysharp.Threading.Tasks;
 
 namespace Gimersia.Gameplay
 {
@@ -17,8 +18,8 @@ namespace Gimersia.Gameplay
     public partial class HUDManager : MonoBehaviour
     {
         [Inject] LevelSystem _levelSystem;
-        [Inject] OccupancyManager _occupancy;
         public CanvasGroup CanvasGroup;
+        public float FadeDuration = 0.5f;
         [Title("Info Card")]
         public RectTransform CardRect;
         public Image ProfileIcon;
@@ -30,7 +31,6 @@ namespace Gimersia.Gameplay
         [Title("Others")]
         public SubmitButtonAnimation SubmitButton;
         public ProgressBar ProgressBar;
-        LevelData _currentData;
         IDisposable[] _bag;
         MotionHandle _cardMotionHandle;
         [AlchemySerializeField, NonSerialized] public Dictionary<EntityTraitFlags, Sprite> TraitIcons = new ();
@@ -54,17 +54,23 @@ namespace Gimersia.Gameplay
                 })
             };
         }
-        public void Show()
+        public async UniTaskVoid Show()
         {
-            CanvasGroup.alpha = 1;
+            await LMotion
+                .Create(0, 1f, FadeDuration)
+                .BindToAlpha(CanvasGroup);
+                
             CanvasGroup.interactable = true;
             CanvasGroup.blocksRaycasts = true;
         }
-        public void Hide()
+        public async UniTaskVoid Hide()
         {
-            CanvasGroup.alpha = 0;
             CanvasGroup.interactable = false;
             CanvasGroup.blocksRaycasts = false;
+            
+            await LMotion
+                .Create(1f, 0, FadeDuration)
+                .BindToAlpha(CanvasGroup);
         }
 
         public void SetButtonAvailable()
@@ -99,7 +105,6 @@ namespace Gimersia.Gameplay
 
             ProfileIcon.sprite = entity.Icon;
             ProfileIcon.color = new Color(1, 1, 1, 1);
-            // TraitsContainer.text = string.Join("\n", entity.occupant.Traits.ToString().Split(','));
             ProfileName.text = entity.name;
 
             foreach (var rule in entity.occupant.Rules)
@@ -158,17 +163,10 @@ namespace Gimersia.Gameplay
 
             ProfileIcon.sprite = null;
             ProfileIcon.color = new Color(1, 1, 1, 0);
-            // TraitsContainer.text = "";
 
-            foreach (var text in _ruleTexts)
-            {
-                Destroy(text.gameObject);
-            }
+            foreach (var text in _ruleTexts) Destroy(text.gameObject);
 
-            foreach (var icon in _traitIcons)
-            {
-                Destroy(icon.gameObject);
-            }
+            foreach (var icon in _traitIcons) Destroy(icon.gameObject);
 
             _ruleTexts.Clear();
             _currentRules.Clear();

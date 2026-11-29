@@ -23,10 +23,9 @@ public class HoverPointer : MonoBehaviour
         _handle.TryComplete();
         _moveHandle.TryComplete();
     }
-    public void MoveTo(Vector3 position, float duration = 0.3f)
+    public void MoveTo(Vector3 position, float duration = 0.2f)
     {
         Show();
-        // _moveHandle.TryComplete();
         
         _moveHandle = LMotion
             .Create(transform.position, position, duration)

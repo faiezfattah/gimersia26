@@ -129,10 +129,10 @@ TextureImporter:
       name: icon_herbivore_0
       rect:
         serializedVersion: 2
-        x: 7
-        y: 11
-        width: 114
-        height: 104
+        x: 0
+        y: 0
+        width: 128
+        height: 128
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
