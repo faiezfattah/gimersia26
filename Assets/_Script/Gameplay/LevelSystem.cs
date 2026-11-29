@@ -91,8 +91,9 @@ namespace Gimersia.Gameplay
                 Rating = rating,
                 BusIcon = data.BusIcon,
             }).Forget();
-            
+
             // cleanup
+            await UniTask.Delay(500);
             Destroy(_currentBus.gameObject);
             Destroy(_overworld.gameObject);
             
