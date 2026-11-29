@@ -22,6 +22,8 @@ namespace Gimersia.Gameplay.Screen
         }
         void TogglePause(InputAction.CallbackContext context)
         {
+            if (ScreenManager.Current != null) return;
+            
             if (Paused)
             {
                 ScreenManager.HideCurrent();

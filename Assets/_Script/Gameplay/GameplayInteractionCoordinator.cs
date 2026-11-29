@@ -36,6 +36,7 @@ namespace Gimersia.Gameplay
         {
             _occupancyManager.HideDroppableTiles();
             _occupancyManager.HideAllTileMarkers();
+            _pointer.Hide();
             UpdateViolationVisuals();
         }
         public void OnDrag(Draggable draggable, Droppable droppable)
@@ -51,6 +52,7 @@ namespace Gimersia.Gameplay
             if (droppable == null || !droppable.TryGetComponent(out Occupiable destination))
             {
                 _pointer.Hide();
+                _hud.UpdateWants(null);
                 return;
             }
             
@@ -60,8 +62,23 @@ namespace Gimersia.Gameplay
             destination.Grid.ShowHintTilesFor(entity.occupant, (Vector2Int)cell);
 
             using (ListPool<Violation>.Get(out var violations))
+            using (ListPool<Rule>.Get(out var violatedRules))
             {
-                if (!_occupancyManager.TryGetSimulatedViolations(entity.occupant, destination, violations))
+                bool hasViolations = _occupancyManager.TryGetSimulatedViolations(entity.occupant, destination, violations);
+
+                // if (destination.Grid.gridType == GridType.Stage)
+                // {
+                foreach (var violation in violations)
+                    violatedRules.Add(violation.Rule);
+
+                _hud.UpdateWants(violatedRules);
+                // }
+                // else
+                // {
+                //     _hud.UpdateWants(null);
+                // }
+
+                if (!hasViolations)
                     return;
 
                 destination.Grid.ShowViolatedTiles(violations);
@@ -75,14 +92,30 @@ namespace Gimersia.Gameplay
                 return;
             }
 
-            _hud.UpdateCard(entity);
 
             if (entity.occupant.Grid == null)
                 return;
 
+            _hud.UpdateCard(entity);
+            
             using (ListPool<Violation>.Get(out var violations))
+            using (ListPool<Rule>.Get(out var violatedRules))
             {
-                if (!_occupancyManager.GetViolationsFor(entity.occupant, violations))
+                bool hasViolations = entity.occupant.Grid.GetViolations(entity.occupant, violations);
+
+                if (entity.occupant.Grid.gridType == GridType.Stage)
+                {
+                    foreach (var violation in violations)
+                        violatedRules.Add(violation.Rule);
+
+                    _hud.UpdateWants(violatedRules);
+                }
+                else
+                {
+                    _hud.UpdateWants(null);
+                }
+
+                if (!hasViolations)
                     return;
 
                 entity.occupant.Grid.ShowViolatedTiles(violations);

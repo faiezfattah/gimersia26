@@ -552,7 +552,7 @@ MonoBehaviour:
   SpriteRenderer: {fileID: 789393744162860677}
   BeginY: 0.2
   EndY: 0.3
-  Duration: 0.5
+  Duration: 0.2
 --- !u!1 &8196685460571756077
 GameObject:
   m_ObjectHideFlags: 0

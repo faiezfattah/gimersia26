@@ -8,7 +8,7 @@ namespace Gimersia.Feature.Screens
     {
         public Screens[] Screens;
         CancellationTokenSource _cts;
-        Screens _current;
+        public Screens Current { get; private set; }
         object _currentData;
         [Button]
         public async UniTask ShowScreen(string screenName, object data = null)
@@ -26,10 +26,10 @@ namespace Gimersia.Feature.Screens
         }
         public async UniTask ShowScreen(Screens screen, object data = null)
         {
-            if (_current == screen) return;
+            if (Current == screen) return;
 
-            var previous = _current;
-            _current = screen;
+            var previous = Current;
+            Current = screen;
             _currentData = data;
             ResetToken();
 
@@ -39,10 +39,10 @@ namespace Gimersia.Feature.Screens
         [Button]
         public async UniTask HideCurrent()
         {
-            if (_current == null) return;
+            if (Current == null) return;
             ResetToken();
-            await _current.Hide(_cts.Token, _currentData);
-            _current = null;
+            await Current.Hide(_cts.Token, _currentData);
+            Current = null;
         }
 
         void ResetToken()

@@ -24,7 +24,7 @@ namespace Gimersia.Gameplay
         public TextMeshProUGUI ProfileName;
         public TextMeshProUGUI Traits;
         public RectTransform RulesContainer;
-        public TextMeshProUGUI RulesItemPrefab;
+        public RuleItem RulesItemPrefab;
         [Title("Others")]
         public SubmitButtonAnimation SubmitButton;
         public ProgressBar ProgressBar;
@@ -32,7 +32,8 @@ namespace Gimersia.Gameplay
         IDisposable[] _bag;
         MotionHandle _cardMotionHandle;
 
-        List<TextMeshProUGUI> _ruleTexts = new ();
+        List<RuleItem> _ruleTexts = new ();
+        List<Rule> _currentRules = new ();
         void Start()
         {
             _levelSystem.StartLevel();
@@ -91,6 +92,7 @@ namespace Gimersia.Gameplay
                 Destroy(text.gameObject);
             }
             _ruleTexts.Clear();
+            _currentRules.Clear();
 
             ProfileIcon.sprite = entity.Icon;
             ProfileIcon.color = new Color(1, 1, 1, 1);
@@ -101,7 +103,9 @@ namespace Gimersia.Gameplay
             {
                 var text = Instantiate(RulesItemPrefab, RulesContainer);
                 _ruleTexts.Add(text);
-                text.text = rule.WantText;
+                _currentRules.Add(rule);
+                text.SetText(rule.WantText);
+                text.SetNormal();
             }
 
             if (_cardMotionHandle.IsActive())
@@ -111,6 +115,23 @@ namespace Gimersia.Gameplay
                 .Create(CardRect.anchoredPosition.y, 100f, 0.3f)
                 .WithEase(Ease.OutBack)
                 .BindToAnchoredPosition3DY(CardRect);
+        }
+        public void UpdateWants(List<Rule> rules)
+        {
+            if (rules == null)
+            {
+                foreach (var text in _ruleTexts)
+                    text.SetNormal();
+                return;
+            }
+
+            for (int i = 0; i < _ruleTexts.Count && i < _currentRules.Count; i++)
+            {
+                if (rules.Contains(_currentRules[i]))
+                    _ruleTexts[i].SetNormal();
+                else
+                    _ruleTexts[i].SetCrossedOut();
+            }
         }
         public void HideCard()
         {
@@ -132,6 +153,7 @@ namespace Gimersia.Gameplay
             }
 
             _ruleTexts.Clear();
+            _currentRules.Clear();
         }
         public void UpdateLevel(LevelData data)
         {
