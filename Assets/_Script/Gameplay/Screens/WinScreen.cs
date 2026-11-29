@@ -12,6 +12,6 @@ public class WinScreen : Screens
     }
     public void ExitGame()
     {
-        _screens.ShowScreen("MainMenu").Forget();
+        SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
     }
 }

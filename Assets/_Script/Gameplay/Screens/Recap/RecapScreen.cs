@@ -84,7 +84,8 @@ public class RecapScreen : Screens
             _ => Flavor101,
         };
         
-        await LMotion.Create(0, FlavorText.text.Length, ScoreAnimDuration)
+        await LMotion
+            .Create(0, FlavorText.text.Length, ScoreAnimDuration)
             .BindToMaxVisibleCharacters(FlavorText)
             .ToUniTask(token);
 
@@ -110,6 +111,11 @@ public class RecapScreen : Screens
     override public async UniTask Hide(CancellationToken token, object data)
     {
         ResultSource = null;
+        
+        ScoreText.text = "";
+        TargetText.text = "";
+        FlavorText.text = "";
+        
         await LMotion
             .Create(0f, Screen.height, AnimationDuration)
             .WithEase(Ease.OutQuad)
