@@ -10,7 +10,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 7853172b3359c314fa75a85bc5919a11, type: 3}
-  m_Name: _Level 2
+  m_Name: Level 2
   m_EditorClassIdentifier: Assembly-CSharp::Gimersia.Gameplay.LevelData
   BusPrefab: {fileID: 7730937658953940765, guid: 4d04c50a3ed01cd4796d98b5d75bab84, type: 3}
   BusIcon: {fileID: 0}

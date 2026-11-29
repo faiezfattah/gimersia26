@@ -127,7 +127,7 @@ MonoBehaviour:
   _buttonPressedCursor: {fileID: 21300000, guid: 9d867edf844148940b9fb52f3cb2338b, type: 3}
   _cursorCanvas: {fileID: 2859285007377789603}
   _cursorImage: {fileID: 4109539345257336818}
-  _hotspot: {x: 0.5, y: 0.5}
+  _hotspot: {x: 25, y: 5}
   _cursorScale: 1.2
 --- !u!114 &6430576693386122876
 MonoBehaviour:
