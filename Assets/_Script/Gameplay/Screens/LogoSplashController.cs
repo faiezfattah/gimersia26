@@ -11,11 +11,9 @@ namespace Gimersia.Gameplay.Screen
     public class LogoSplashController : MonoBehaviour
     {
         [SerializeField] private GameObject[] logos;
-        [SerializeField] private float firstLogoPause = 0.5f;
         [SerializeField] private float fadeDuration = 0.2f;
-        [SerializeField] private float slowLogoHold = 1.1f;
-        [SerializeField] private float fastLogoHold = 0.25f;
-        [SerializeField] private int fastCycles = 2;
+        [SerializeField] private float longDuration = 1.1f;
+        [SerializeField] private float shortDuration = 0.25f;
         [SerializeField, Range(0.5f, 1f)] private float finalLogoScale = 0.6f;
         [SerializeField] private string nextSceneName = "MainMenu";
 
@@ -24,15 +22,16 @@ namespace Gimersia.Gameplay.Screen
 
         private void Start()
         {
-            if (logos == null || logos.Length == 0)
+            if (logos == null || logos.Length < 3)
             {
-                Debug.LogError("LogoSplashController requires at least one logo GameObject.", this);
+                Debug.LogError("LogoSplashController requires at least 3 logo GameObjects.", this);
                 enabled = false;
                 return;
             }
 
             _canvasGroups = new CanvasGroup[logos.Length];
             _baseLogoScales = new Vector3[logos.Length];
+
             for (int i = 0; i < logos.Length; i++)
             {
                 if (logos[i] == null)
@@ -61,26 +60,31 @@ namespace Gimersia.Gameplay.Screen
 
         private async UniTask PlaySequence(CancellationToken cancellationToken)
         {
-            await ShowLogo(0, true, cancellationToken);
-            await Wait(firstLogoPause, cancellationToken);
-
-            float shrinkDuration = slowLogoHold * (logos.Length - 1)
-                + fastLogoHold * fastCycles * logos.Length;
-            UniTask shrinking = ShrinkLogos(shrinkDuration, cancellationToken);
-
-            for (int i = 1; i < logos.Length; i++)
+            (int index, float duration)[] sequence =
             {
-                await ShowLogo(i, false, cancellationToken);
-                await Wait(slowLogoHold, cancellationToken);
+                (0, longDuration * 2f),
+                (1, shortDuration),
+                (0, shortDuration),
+                (2, shortDuration),
+                (0, shortDuration),
+                (1, shortDuration),
+                (0, shortDuration),
+                (2, shortDuration),
+                (0, longDuration),
+            };
+
+            float totalDuration = Mathf.Max(0f, fadeDuration);
+            for (int i = 0; i < sequence.Length; i++)
+            {
+                totalDuration += Mathf.Max(0f, sequence[i].duration);
             }
 
-            for (int cycle = 0; cycle < fastCycles; cycle++)
+            UniTask shrinking = ShrinkLogos(totalDuration, cancellationToken);
+
+            for (int i = 0; i < sequence.Length; i++)
             {
-                for (int i = 0; i < logos.Length; i++)
-                {
-                    await ShowLogo(i, false, cancellationToken);
-                    await Wait(fastLogoHold, cancellationToken);
-                }
+                await ShowLogo(sequence[i].index, i == 0, cancellationToken);
+                await Wait(sequence[i].duration, cancellationToken);
             }
 
             await shrinking;
@@ -95,16 +99,14 @@ namespace Gimersia.Gameplay.Screen
             }
 
             CanvasGroup canvasGroup = _canvasGroups[index];
-            if (!fadeIn)
+            if (fadeIn && fadeDuration > 0f)
             {
-                canvasGroup.alpha = 1f;
-                return;
+                await LMotion.Create(0f, 1f, fadeDuration)
+                    .WithEase(Ease.OutQuad)
+                    .WithScheduler(MotionScheduler.UpdateRealtime)
+                    .BindToAlpha(canvasGroup)
+                    .ToUniTask(cancellationToken);
             }
-
-            await LMotion.Create(0f, 1f, fadeDuration)
-                .WithEase(Ease.OutQuad)
-                .BindToAlpha(canvasGroup)
-                .ToUniTask(cancellationToken);
 
             canvasGroup.alpha = 1f;
         }
@@ -134,6 +136,11 @@ namespace Gimersia.Gameplay.Screen
 
         private static UniTask Wait(float duration, CancellationToken cancellationToken)
         {
+            if (duration <= 0f)
+            {
+                return UniTask.CompletedTask;
+            }
+
             return UniTask.Delay(
                 TimeSpan.FromSeconds(duration),
                 ignoreTimeScale: true,
