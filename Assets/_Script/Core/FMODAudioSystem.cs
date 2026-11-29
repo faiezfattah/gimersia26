@@ -133,14 +133,17 @@ namespace Gimersia.Core
             {
                 PlayOneShot(dropOnWater, dropEvent.WorldPosition, nameof(dropOnWater));
             }
-            else if ((traits & (TileTraitFlags.DriverSeat | TileTraitFlags.NavigatorSeat |
-                                TileTraitFlags.BackRow | TileTraitFlags.FrontRow)) != 0)
+            else if ((traits & TileTraitFlags.Sitting) != 0)
             {
                 PlayOneShot(dropOnBus, dropEvent.WorldPosition, nameof(dropOnBus));
             }
-            else
+            else if ((traits & TileTraitFlags.Land) != 0)
             {
                 PlayOneShot(dropOnGrass, dropEvent.WorldPosition, nameof(dropOnGrass));
+            }
+            else
+            {
+                WarnOnce($"drop:{traits}", $"No drop SFX mapping for tile traits '{traits}'.");
             }
         }
 
