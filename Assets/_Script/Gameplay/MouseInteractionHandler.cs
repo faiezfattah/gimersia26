@@ -77,6 +77,11 @@ namespace Gimersia.Gameplay
                 throw new System.Exception($"Occupant with valid data doesnt exist on the draggable object {draggable.name}.");
 
             _interactionCoordinator.OnPickUp(entity);
+            var audioSystem = FMODAudioSystem.Instance;
+            if (audioSystem == null)
+                Debug.LogError($"{nameof(MouseInteractionHandler)} requires an active {nameof(FMODAudioSystem)}.", this);
+            else
+                audioSystem.PlayPickupAt(draggable.transform.position);
         }
 
         void OnDrag(Draggable draggable, Vector3 mouseWorldPosition)

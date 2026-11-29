@@ -74,11 +74,11 @@ MonoBehaviour:
     Path: event:/SFX/SFX_Drop_Bus
   pickup:
     Guid:
-      Data1: 0
-      Data2: 0
-      Data3: 0
-      Data4: 0
-    Path: 
+      Data1: 939112
+      Data2: 1182397576
+      Data3: 1164045716
+      Data4: -637925006
+    Path: event:/SFX/SFX_PickUp
   busStop:
     Guid:
       Data1: 648238469
