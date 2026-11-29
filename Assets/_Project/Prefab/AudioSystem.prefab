@@ -128,5 +128,41 @@ MonoBehaviour:
       Data3: 0
       Data4: 0
     Path: 
-  animalDialogueSets: []
+  animalDialogueVariants:
+  - Guid:
+      Data1: 845262494
+      Data2: 1320841194
+      Data3: 1356212874
+      Data4: 104511908
+    Path: event:/SFX/SFX_AnimalDialog_1
+  - Guid:
+      Data1: -2109681696
+      Data2: 1172447547
+      Data3: 334435478
+      Data4: 102271844
+    Path: event:/SFX/SFX_AnimalDialog_2
+  - Guid:
+      Data1: -442001400
+      Data2: 1338959892
+      Data3: -1259022927
+      Data4: -234766175
+    Path: event:/SFX/SFX_AnimalDialog_3
+  - Guid:
+      Data1: -1581507478
+      Data2: 1250898441
+      Data3: 690751915
+      Data4: 623431231
+    Path: event:/SFX/SFX_AnimalDialog_4
+  - Guid:
+      Data1: -389477060
+      Data2: 1277409448
+      Data3: 1557778602
+      Data4: -555659376
+    Path: event:/SFX/SFX_AnimalDialog_5
+  - Guid:
+      Data1: 1477738817
+      Data2: 1247435099
+      Data3: -15458406
+      Data4: -1267638021
+    Path: event:/SFX/SFX_AnimalDialog_6
   progressPitchMaximum: 1.5

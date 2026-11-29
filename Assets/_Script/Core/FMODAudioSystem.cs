@@ -13,13 +13,6 @@ namespace Gimersia.Core
     {
         static readonly HashSet<string> Warnings = new();
 
-        [Serializable]
-        public sealed class AnimalDialogueSet
-        {
-            public string AnimalId;
-            public EventReference[] Variations;
-        }
-
         [Header("Music")]
         [SerializeField] EventReference backgroundMusic;
 
@@ -35,7 +28,7 @@ namespace Gimersia.Core
         [SerializeField] EventReference buttonClick;
         [SerializeField] EventReference buttonHover;
         [SerializeField] EventReference progressCheckpoint;
-        [SerializeField] AnimalDialogueSet[] animalDialogueSets;
+        [SerializeField] EventReference[] animalDialogueVariants;
         [SerializeField, Min(1f)] float progressPitchMaximum = 1.5f;
 
         static FMODAudioSystem _instance;
@@ -174,56 +167,36 @@ namespace Gimersia.Core
             PlayOneShot(pickup, position, nameof(pickup));
         }
 
-        public void PlayAnimalDialogue(string animalId)
+        public void PlayAnimalDialogue(Vector3 position)
         {
-            if (animalDialogueSets == null)
+            if (animalDialogueVariants == null || animalDialogueVariants.Length == 0)
             {
-                WarnOnce(nameof(animalDialogueSets), "No animal dialogue sets are configured.");
-                return;
-            }
-
-            foreach (var set in animalDialogueSets)
-            {
-                if (set == null || !string.Equals(set.AnimalId, animalId, StringComparison.OrdinalIgnoreCase))
-                    continue;
-
-                PlayRandomDialogueVariation(set);
-                return;
-            }
-
-            WarnOnce($"animal:{animalId}", $"No FMOD dialogue set is configured for animal '{animalId}'.");
-        }
-
-        void PlayRandomDialogueVariation(AnimalDialogueSet set)
-        {
-            if (set.Variations == null || set.Variations.Length == 0)
-            {
-                WarnOnce($"animal:{set.AnimalId}", $"No dialogue variations are configured for '{set.AnimalId}'.");
+                WarnOnce(nameof(animalDialogueVariants), "No animal dialogue variants are configured.");
                 return;
             }
 
             int availableCount = 0;
-            foreach (var variation in set.Variations)
+            foreach (var variant in animalDialogueVariants)
             {
-                if (!variation.IsNull)
+                if (!variant.IsNull)
                     availableCount++;
             }
 
             if (availableCount == 0)
             {
-                WarnOnce($"animal:{set.AnimalId}", $"No dialogue variations are assigned for '{set.AnimalId}'.");
+                WarnOnce(nameof(animalDialogueVariants), "No animal dialogue variants are assigned.");
                 return;
             }
 
             int selectedIndex = UnityEngine.Random.Range(0, availableCount);
-            foreach (var variation in set.Variations)
+            foreach (var variant in animalDialogueVariants)
             {
-                if (variation.IsNull)
+                if (variant.IsNull)
                     continue;
 
                 if (selectedIndex-- == 0)
                 {
-                    PlayOneShot(variation, Vector3.zero, $"dialogue:{set.AnimalId}");
+                    PlayOneShot(variant, position, nameof(animalDialogueVariants));
                     return;
                 }
             }

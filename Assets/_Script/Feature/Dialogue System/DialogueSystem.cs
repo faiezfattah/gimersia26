@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using Gimersia.Core;
 using Unity.Android.Types;
 using UnityEngine;
 using UnityEngine.Pool;
@@ -45,13 +46,22 @@ public class DialogueSystem : MonoBehaviour
         
         ((RectTransform)bubble.transform).anchoredPosition = canvasPosition + new Vector2(0, yoffset);
 
-        if (isNew || !_dialogueTexts.TryGetValue(target, out var currentText) || currentText != text)
+        var textChanged = isNew || !_dialogueTexts.TryGetValue(target, out var currentText) || currentText != text;
+        if (textChanged)
         {
             _dialogueTexts[target] = text;
             bubble.Show(text);
         }
         
         // call sfx here
+        if (!textChanged)
+            return;
+
+        var audioSystem = FMODAudioSystem.Instance;
+        if (audioSystem == null)
+            Debug.LogError($"{nameof(DialogueSystem)} requires an active {nameof(FMODAudioSystem)}.", this);
+        else
+            audioSystem.PlayAnimalDialogue(target.position);
     }
     public void HideDialogue(Transform target)
     {
