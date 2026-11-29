@@ -95,18 +95,18 @@ MonoBehaviour:
     Path: event:/SFX/SFX_Bus_StopToMove
   submitSuccess:
     Guid:
-      Data1: 0
-      Data2: 0
-      Data3: 0
-      Data4: 0
-    Path: 
+      Data1: -1074445137
+      Data2: 1160718074
+      Data3: 1879310468
+      Data4: 1528175930
+    Path: event:/SFX/SFX_Button_Submit_Success
   submitFail:
     Guid:
-      Data1: 0
-      Data2: 0
-      Data3: 0
-      Data4: 0
-    Path: 
+      Data1: -1454426837
+      Data2: 1237461795
+      Data3: 22339970
+      Data4: 244388673
+    Path: event:/SFX/SFX_Button_Submit_Fail
   buttonClick:
     Guid:
       Data1: -1226757548
