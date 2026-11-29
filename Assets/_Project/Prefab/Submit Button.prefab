@@ -27,7 +27,7 @@ RectTransform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 8164973748387380130}
-  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 0.8, y: 0.8, z: 0.8}
   m_ConstrainProportionsScale: 0
@@ -139,7 +139,7 @@ MonoBehaviour:
   - {fileID: 21300000, guid: a2abd6b9e063dfe47a4f6aca3f8a99c9, type: 3}
   - {fileID: 21300000, guid: aa59527f07e918b45b851c1208a83f99, type: 3}
   UnavailableSprite: {fileID: 21300000, guid: cdfd2210f4ee5b3499588adc59c03a6a, type: 3}
-  SpriteFrameDuration: 0.8
+  SpriteFrameDuration: 0.25
   HoverDuration: 0.15
   HoverScale: 0.9
   ClickDuration: 0.5

@@ -11,20 +11,20 @@ namespace Gimersia.Feature.Screens
         Screens _current;
         object _currentData;
         [Button]
-        public void ShowScreen(string screenName, object data = null)
+        public async UniTask ShowScreen(string screenName, object data = null)
         {
             foreach (var screen in Screens)
             {
                 if (screen.name == screenName)
                 {
-                    ShowScreen(screen, data);
+                    await ShowScreen(screen, data);
                     return;
                 }
             }
 
             Debug.LogError($"Screen with name {screenName} not found.", this);
         }
-        public void ShowScreen(Screens screen, object data = null)
+        public async UniTask ShowScreen(Screens screen, object data = null)
         {
             if (_current == screen) return;
 
@@ -37,11 +37,11 @@ namespace Gimersia.Feature.Screens
             screen.Show(_cts.Token, _currentData).Forget();
         }
         [Button]
-        public void HideCurrent()
+        public async UniTask HideCurrent()
         {
             if (_current == null) return;
             ResetToken();
-            _current.Hide(_cts.Token, _currentData).Forget();
+            await _current.Hide(_cts.Token, _currentData);
             _current = null;
         }
 

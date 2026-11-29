@@ -21,7 +21,7 @@ namespace Gimersia.Gameplay
         {
             _occupancyManager.PickUpOccupant(entity.occupant);
             _occupancyManager.ShowDroppableTiles();
-            UpdateViolationDialogues();
+            UpdateViolationVisuals();
         }
 
         public void CancelPickUp(Entity entity)
@@ -36,7 +36,7 @@ namespace Gimersia.Gameplay
         {
             _occupancyManager.HideDroppableTiles();
             _occupancyManager.HideAllTileMarkers();
-            UpdateViolationDialogues();
+            UpdateViolationVisuals();
         }
         public void OnDrag(Draggable draggable, Droppable droppable)
         {
@@ -99,12 +99,13 @@ namespace Gimersia.Gameplay
             return _occupancyManager.TryMoveOccupant(entity.occupant, destination);
         }
 
-        void UpdateViolationDialogues()
+        void UpdateViolationVisuals()
         {
             if (_levelSystem.Judge())
             {
                 _dialogueSystem.HideAllDialogues();
                 _activeDialogueTargets.Clear();
+                _hud.SetButtonAvailable();
                 return;
             }
 
@@ -127,6 +128,8 @@ namespace Gimersia.Gameplay
 
             foreach (var violation in violations)
                 _dialogueSystem.ShowDialogue(violation.Occupant.transform, violation.Rule.ErrorDialogue);
+
+            if (violations.Count > 0) _hud.SetButtonUnavailable();
         }
     }
 }

@@ -26,7 +26,7 @@ namespace Gimersia.Gameplay
         public RectTransform RulesContainer;
         public TextMeshProUGUI RulesItemPrefab;
         [Title("Others")]
-        public Button SubmitButton;
+        public SubmitButtonAnimation SubmitButton;
         public ProgressBar ProgressBar;
         LevelData _currentData;
         IDisposable[] _bag;
@@ -37,7 +37,7 @@ namespace Gimersia.Gameplay
         {
             _levelSystem.StartLevel();
             HideCard();
-            SubmitButton.onClick.AddListener(OnSubmit);
+            SubmitButton.OnClick.AddListener(OnSubmit);
 
             _bag = new IDisposable[] {
                 EventBus<OccupantMovedEvent>.Bind(evt =>
@@ -63,12 +63,20 @@ namespace Gimersia.Gameplay
             CanvasGroup.blocksRaycasts = false;
         }
 
+        public void SetButtonAvailable()
+        {
+            SubmitButton.SetAvailable();
+        }
+        public void SetButtonUnavailable() {
+            SubmitButton.SetUnavailable();
+        }
+
         void OnDestroy()
         {
             if (_cardMotionHandle.IsActive())
                 _cardMotionHandle.Cancel();
 
-            SubmitButton.onClick.RemoveListener(OnSubmit);
+            SubmitButton.OnClick.RemoveListener(OnSubmit);
             foreach (var item in _bag) item?.Dispose();
         }
         void OnSubmit()

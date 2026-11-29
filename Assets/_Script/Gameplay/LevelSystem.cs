@@ -82,30 +82,31 @@ namespace Gimersia.Gameplay
             var occupantCount = _judge.GetOccupantCount(GridType.Stage);
             var target = _levelDatas[_currentLevelIndex].TargetAnimalCount;
             var rating = (float)occupantCount / target;
+
             _screens.ShowScreen("Recap", new RecapScreen.RecapScreenData
             {
                 Score = occupantCount,
                 Target = target,
                 Rating = rating,
-            });
+            }).Forget();
+            
             var result = await RecapScreen.ResultSource.Task;
 
             // cleanup
             Destroy(_currentBus.gameObject);
             Destroy(_overworld.gameObject);
 
-
             if (result == RecapScreen.RecapResult.Continue) _currentLevelIndex++; // only add when we continue
 
-            _screens.HideCurrent();
-            
+            await _screens.HideCurrent();
+
             if (_currentLevelIndex < _levelDatas.Length)
             {
-                StartLevel();
+                StartLevel().Forget();
                 return;
             }
-
-            _screens.ShowScreen("Win");
+            
+            await _screens.ShowScreen("Win");
         }
     }
 }

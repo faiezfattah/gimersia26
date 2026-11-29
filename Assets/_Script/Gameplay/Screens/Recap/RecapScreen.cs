@@ -5,7 +5,6 @@ using LitMotion;
 using LitMotion.Extensions;
 using TMPro;
 using UnityEngine;
-using UnityEngine.SocialPlatforms.Impl;
 using UnityEngine.UI;
 
 #nullable enable
@@ -57,7 +56,7 @@ public class RecapScreen : Screens
         }
 
         await LMotion
-            .Create(_rect.anchoredPosition.y, 0, AnimationDuration)
+            .Create(-Screen.height, 0f, AnimationDuration)
             .WithEase(Ease.OutQuad)
             .BindToAnchoredPositionY(_rect)
             .ToUniTask(token);
@@ -106,10 +105,11 @@ public class RecapScreen : Screens
     {
         ResultSource = null;
         await LMotion
-            .Create(_rect.anchoredPosition.y, Screen.height, AnimationDuration)
+            .Create(0f, Screen.height, AnimationDuration)
             .WithEase(Ease.OutQuad)
             .BindToAnchoredPositionY(_rect)
             .ToUniTask(token);
+            
         await base.Hide(token, data);
     }
 }

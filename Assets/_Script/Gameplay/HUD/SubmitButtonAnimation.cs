@@ -1,6 +1,7 @@
 using LitMotion;
 using LitMotion.Extensions;
 using UnityEngine;
+using UnityEngine.Events;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
 
@@ -17,6 +18,7 @@ namespace Gimersia.Gameplay
         [Range(0.1f, 1f)] public float HoverScale = 0.9f;
         [Min(0f)] public float ClickDuration = 0.45f;
         [Min(1f)] public float ClickScale = 1.15f;
+        public UnityEvent OnClick => _button.onClick;
 
         Button _button;
         Image _image;
