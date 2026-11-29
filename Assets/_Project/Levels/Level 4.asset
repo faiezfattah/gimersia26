@@ -13,21 +13,22 @@ MonoBehaviour:
   m_Name: Level 4
   m_EditorClassIdentifier: Assembly-CSharp::Gimersia.Gameplay.LevelData
   BusPrefab: {fileID: 4268310943728950055, guid: ffbd631ec88d63440ac8e4d07e9122ec, type: 3}
+  BusIcon: {fileID: 0}
   OverworldPrefab: {fileID: 9183203786622036103, guid: 2caaafddbb6a75447a65fa21aed04999, type: 3}
   EntitiesPrefabs:
-  - Id: 
+  - Id: Bearnad
     EntityPrefab: {fileID: -7231927235395984746, guid: d32da4b805bef45469dd775df8ce1d54, type: 3}
     AddedRules:
     - {fileID: 11400000, guid: c0a2ceaadb2d51449aa3de567a5233a6, type: 2}
-  - Id: 
+  - Id: Bnuy
     EntityPrefab: {fileID: -7231927235395984746, guid: c39ddc09ea756ef44bf519887e04dccd, type: 3}
     AddedRules:
     - {fileID: 11400000, guid: 9f76d46ea7f5ada4fabc3208e18821a6, type: 2}
-  - Id: 
+  - Id: Lionawrs
     EntityPrefab: {fileID: -7231927235395984746, guid: cf441957e111c1142b9711f0124842ba, type: 3}
     AddedRules:
     - {fileID: 11400000, guid: c0a2ceaadb2d51449aa3de567a5233a6, type: 2}
-  - Id: 
+  - Id: Otteru
     EntityPrefab: {fileID: -7231927235395984746, guid: 867eb61e974faea49baf3eb023314db2, type: 3}
     AddedRules:
     - {fileID: 11400000, guid: 9f76d46ea7f5ada4fabc3208e18821a6, type: 2}

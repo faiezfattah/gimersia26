@@ -16,20 +16,20 @@ MonoBehaviour:
   BusIcon: {fileID: 0}
   OverworldPrefab: {fileID: 4746837664003543707, guid: f01e185aca9631d4487b7664b2b414fd, type: 3}
   EntitiesPrefabs:
-  - Id: 
+  - Id: Bearnad
     EntityPrefab: {fileID: -7231927235395984746, guid: d32da4b805bef45469dd775df8ce1d54, type: 3}
     AddedRules:
     - {fileID: 11400000, guid: 37bb91bafc574e245bbe1a350e6850b2, type: 2}
-  - Id: 
+  - Id: Deeer
     EntityPrefab: {fileID: -7231927235395984746, guid: b1d8cd6f48e6e6a40a06950bdb43681b, type: 3}
     AddedRules:
     - {fileID: 11400000, guid: 95399eb84e2071548a31cf18f77c6014, type: 2}
     - {fileID: 11400000, guid: 9f76d46ea7f5ada4fabc3208e18821a6, type: 2}
-  - Id: 
+  - Id: Bnuy
     EntityPrefab: {fileID: -7231927235395984746, guid: c39ddc09ea756ef44bf519887e04dccd, type: 3}
     AddedRules:
     - {fileID: 11400000, guid: b26b105ffa9e4504784405d5521d0785, type: 2}
-  - Id: 
+  - Id: Otteru
     EntityPrefab: {fileID: -7231927235395984746, guid: 867eb61e974faea49baf3eb023314db2, type: 3}
     AddedRules:
     - {fileID: 11400000, guid: 7e0c8697ea93aad4fbbb4fc31ce5523a, type: 2}
