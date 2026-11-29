@@ -50,7 +50,7 @@ public class RecapScreen : Screens
     {
         ResultSource = new();
 
-        CanvasGroup.alpha = 0f;
+        CanvasGroup.alpha = 1f;
         CanvasGroup.blocksRaycasts = false;
         CanvasGroup.interactable = false;
         
