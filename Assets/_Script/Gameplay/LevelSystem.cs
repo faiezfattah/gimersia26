@@ -79,8 +79,9 @@ namespace Gimersia.Gameplay
             await _currentBus.AnimateOut();
 
             // recap
+            var data = _levelDatas[_currentLevelIndex];
             var occupantCount = _judge.GetOccupantCount(GridType.Stage);
-            var target = _levelDatas[_currentLevelIndex].TargetAnimalCount;
+            var target = data.TargetAnimalCount;
             var rating = (float)occupantCount / target;
 
             _screens.ShowScreen("Recap", new RecapScreen.RecapScreenData
@@ -88,13 +89,15 @@ namespace Gimersia.Gameplay
                 Score = occupantCount,
                 Target = target,
                 Rating = rating,
+                BusIcon = data.BusIcon,
             }).Forget();
             
-            var result = await RecapScreen.ResultSource.Task;
-
             // cleanup
             Destroy(_currentBus.gameObject);
             Destroy(_overworld.gameObject);
+            
+            var result = await RecapScreen.ResultSource.Task;
+
 
             if (result == RecapScreen.RecapResult.Continue) _currentLevelIndex++; // only add when we continue
 

@@ -9,6 +9,7 @@ namespace Gimersia.Gameplay
     public class LevelData : ScriptableObject
     {
         public CarAnimation BusPrefab;
+        public Sprite BusIcon;
         public OccupancyGrid OverworldPrefab;
         public List<EntitySpawnEntry> EntitiesPrefabs;
         public string[] DialogueCommands;

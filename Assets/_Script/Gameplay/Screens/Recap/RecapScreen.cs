@@ -16,6 +16,7 @@ public class RecapScreen : Screens
     public TextMeshProUGUI FlavorText;
     public Button RetryButton;
     public Button ContinueButton;
+    public Image BusIcon;
     
     [Header("Settings")]
     public float AnimationDuration = 1f;
@@ -42,6 +43,7 @@ public class RecapScreen : Screens
         public int Score { get; set; }
         public int Target { get; set; }
         public float Rating { get; set; }
+        public Sprite BusIcon { get; set; }
     }
 
     override public async UniTask Show(CancellationToken token, object data)
@@ -54,6 +56,8 @@ public class RecapScreen : Screens
             Debug.LogError("Invalid data type for RecapScreen");
             return;
         }
+        
+        BusIcon.sprite = recapData.BusIcon;
 
         await LMotion
             .Create(-Screen.height, 0f, AnimationDuration)
